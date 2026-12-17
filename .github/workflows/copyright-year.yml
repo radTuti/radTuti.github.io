@@ -1,0 +1,29 @@
+name: Update copyright year
+
+on:
+  schedule:
+    - cron: '0 12 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/update-copyright-year.sh
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          year=$(date -u +%Y)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "copyright-$year"
+          git commit -qam "docs: update the copyright year to $year"
+          git push -u origin "copyright-$year"
+          gh pr create --base main --fill
