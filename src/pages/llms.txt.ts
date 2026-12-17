@@ -9,7 +9,7 @@ export async function GET({ site: siteUrl }: APIContext) {
     '',
     `> ${site.description}`,
     '',
-    `a small personal home on the internet. ${site.pronouns}`,
+    `a small personal home on the internet. ${site.pronouns}.`,
     '',
     '## notes',
     '',
