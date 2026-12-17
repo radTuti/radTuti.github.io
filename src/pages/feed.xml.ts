@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getNotes, SITE_DESCRIPTION } from '../lib';
+import { SITE_DESCRIPTION } from '../lib';
+import { getNotes } from '../notes';
 
 export async function GET(context: APIContext) {
   const notes = await getNotes();
@@ -9,10 +10,10 @@ export async function GET(context: APIContext) {
     description: SITE_DESCRIPTION,
     site: context.site!,
     items: notes.map((note) => ({
-      title: note.data.title,
-      description: note.data.summary,
-      pubDate: note.data.date,
-      link: `/notes/${note.id}/`,
+      title: note.title,
+      description: note.summary,
+      pubDate: note.date,
+      link: note.url,
     })),
   });
 }

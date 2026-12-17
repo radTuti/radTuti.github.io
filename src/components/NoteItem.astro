@@ -1,15 +1,14 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { monthYear } from '../lib';
+import type { Note } from '../notes';
 
 interface Props {
-  note: CollectionEntry<'notes'>;
+  note: Note;
 }
 const { note } = Astro.props;
 ---
 
 <li class="note-item">
-  <a class="note-title" href={`/notes/${note.id}/`}>{note.data.title}</a>
-  <time class="meta" datetime={note.data.date.toISOString().slice(0, 10)}>{monthYear(note.data.date)}</time>
-  <p>{note.data.summary}</p>
+  <a class="note-title" href={note.url}>{note.title}</a>
+  <time class="meta" datetime={note.isoDate}>{note.month}</time>
+  <p>{note.summary}</p>
 </li>
