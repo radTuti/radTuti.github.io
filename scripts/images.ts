@@ -24,7 +24,7 @@ body{margin:0;background:#F4F0E6;color:#15171A;width:1200px;height:630px;display
 <div style="display:flex;height:16px">${band}</div>
 <div style="flex:1;display:flex;align-items:center;gap:48px;padding:0 96px">${markSvg({ size: 260 })}
 <div><div style="font-family:B;font-weight:800;font-size:112px;line-height:.95;letter-spacing:-.035em">${escape(site.heading)}</div>
-<div style="font-family:N;font-size:36px;line-height:1.4;margin-top:28px;max-width:640px">${escape(site.intro)}</div></div></div>
+<div style="font-family:N;font-size:36px;line-height:1.4;margin-top:28px;max-width:640px">${site.intro.map(escape).join('<br>')}</div></div></div>
 <div style="display:flex;height:16px;opacity:.45">${band}</div>`;
 
 // Local fonts only load into a page opened from a file:// URL, not one set from about:blank.

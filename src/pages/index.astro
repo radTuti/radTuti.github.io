@@ -28,7 +28,7 @@ const jsonLd = {
 <Base title={site.title} jsonLd={jsonLd}>
   <section class="hero">
     <h1>{site.heading}</h1>
-    <p>{site.pronouns}<br />{site.intro}</p>
+    <p>{[site.pronouns, ...site.intro].map((line, i) => (i ? <><br />{line}</> : line))}</p>
   </section>
 
   <section id="lately" aria-labelledby="lately-h">

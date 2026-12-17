@@ -14,7 +14,7 @@ Every push to `main` deploys to GitHub Pages through [.github/workflows/deploy.y
 
 ## Update the site info
 
-Edit [src/data/site.json](../src/data/site.json). It holds the name, the home page `title`, the hero `heading`, `pronouns` and `intro`, the search `description`, the `location` and the `footer` line. Every field is required; the build fails and names the field if one is missing or empty.
+Edit [src/data/site.json](../src/data/site.json). It holds the name, the home page `title`, the hero `heading`, `pronouns` and `intro`, the search `description`, the `location` and the `footer` line. `intro` can be one line, or a list of lines that show on separate lines. Every field is required; the build fails and names the field if one is missing or empty.
 
 The OG image shows `heading` and `intro`, so run `npm run images` after changing either.
 

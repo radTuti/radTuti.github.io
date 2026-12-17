@@ -13,8 +13,19 @@ const valid = {
 };
 
 describe('resolveSite', () => {
-  test('returns valid site info as it is', () => {
-    expect(resolveSite(valid)).toEqual(valid);
+  test('returns valid site info, with intro as lines', () => {
+    expect(resolveSite(valid)).toEqual({ ...valid, intro: ['i ride bikes.'] });
+  });
+
+  test('keeps a list of intro lines in order', () => {
+    expect(resolveSite({ ...valid, intro: ['i ride bikes.', 'mostly in squamish.'] }).intro).toEqual([
+      'i ride bikes.',
+      'mostly in squamish.',
+    ]);
+  });
+
+  test('rejects an empty intro list', () => {
+    expect(() => resolveSite({ ...valid, intro: [] })).toThrow(/^site\.json: intro: /);
   });
 
   test('names a missing field', () => {

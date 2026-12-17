@@ -2,8 +2,11 @@
   "name": "tuti",
   "title": "tuti",
   "heading": "hi, i'm tuti.",
-  "pronouns": "she/they.",
-  "intro": "i ride bikes & boards, write software and read a lot, mostly in squamish.",
+  "pronouns": "she/they",
+  "intro": [
+    "i ride bikes & boards, write software and read a lot.",
+    "mostly in squamish."
+  ],
   "description": "tuti: riding, snowboarding, writing software and reading, mostly in squamish.",
   "location": "Squamish, British Columbia",
   "footer": "made slowly in squamish"

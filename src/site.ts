@@ -6,7 +6,9 @@ const siteSchema = z.object({
   title: z.string().min(1),
   heading: z.string().min(1),
   pronouns: z.string().min(1),
-  intro: z.string().min(1),
+  intro: z
+    .union([z.string().min(1), z.array(z.string().min(1)).min(1)])
+    .transform((intro) => (Array.isArray(intro) ? intro : [intro])),
   description: z.string().min(1),
   location: z.string().min(1),
   footer: z.string().min(1),
