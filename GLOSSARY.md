@@ -4,6 +4,10 @@ A small personal home on the internet: who tuti is, what they're up to, and what
 
 ## Language
 
+**About**:
+A few short cards on who tuti is: a label and one line each.
+_Avoid_: bio, profile
+
 **Lately**:
 A short, dated list of what tuti is doing right now, one line per topic.
 _Avoid_: now, status, updates
@@ -15,6 +19,10 @@ _Avoid_: entry, row
 **Note**:
 A piece of writing with a title, a date and a one-line summary.
 _Avoid_: post, article, blog post
+
+**Tag**:
+A word or short phrase on a note that groups it with other notes. Each tag has a colour and a page listing its notes.
+_Avoid_: category, label
 
 **Elsewhere**:
 tuti's profiles on other sites.

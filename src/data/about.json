@@ -1,0 +1,21 @@
+{
+  "intro": "a few things about me, in no particular order.",
+  "cards": [
+    {
+      "label": "where i'm from",
+      "text": "born in lagos, nigeria. grew up there and in hamilton, ontario. rooted in bc now."
+    },
+    {
+      "label": "what i do",
+      "text": "write software, mostly backend and developer experience — servers stay up and other engineers are mildly happier."
+    },
+    {
+      "label": "outside",
+      "text": "bikes & paddling in summer, snowboarding & splitboarding in winter, trails whenever i can."
+    },
+    {
+      "label": "inside",
+      "text": "learning to rest, holding faith and questions side by side."
+    }
+  ]
+}

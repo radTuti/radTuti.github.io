@@ -1,6 +1,7 @@
 ---
 title: working on ideas
 date: 2014-05-01
+tags: [ideas, code]
 summary: from the old blog. on ideas that only exist in my head, and needing other people to make them real.
 ---
 

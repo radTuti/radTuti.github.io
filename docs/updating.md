@@ -27,12 +27,22 @@ Add a Markdown file to [src/content/notes/](../src/content/notes/). The file nam
 title: first snow
 date: 2026-12-20
 summary: one line that shows under the title on the home page.
+tags: [coming back, outside]
 ---
 
 the note itself, in markdown.
 ```
 
-All three fields are required; the build fails if one is missing. Notes show newest first on the home page, and in the RSS feed at `/feed.xml`.
+`title`, `date` and `summary` are required; the build fails if one is missing. `tags` is optional. Each tag shows beside the date with a coloured dot and links to a page of every note with that tag, at `/tags/<tag>/` (`coming back` is served at `/tags/coming-back/`). A tag keeps the same colour everywhere. Search engines skip a tag's page, and the sitemap leaves it out, until the tag has three notes. The build fails if a note lists a tag twice, or if two tags would share a page, such as `coming back` and `coming-back`. Notes show newest first on the home page, and in the RSS feed at `/feed.xml`.
+
+## Update "about"
+
+Edit [src/data/about.json](../src/data/about.json):
+
+- `intro` is the line under the heading.
+- `cards` is the list, in order. Each card has a `label` and a line of `text`. Cards show two to a row, one on phones. Top rule colours repeat every four cards, so each row pairs a warm colour with a cool one.
+
+Every field is required; the build fails and names the field if one is missing or empty.
 
 ## Update "lately"
 

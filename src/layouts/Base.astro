@@ -13,8 +13,9 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   jsonLd: Record<string, unknown>;
+  noindex?: boolean;
 }
-const { title, description = site.description, type = 'website', jsonLd } = Astro.props;
+const { title, description = site.description, type = 'website', jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 ---
@@ -27,6 +28,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15171A" media="(prefers-color-scheme: dark)" />

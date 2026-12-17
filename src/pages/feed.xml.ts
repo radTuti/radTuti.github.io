@@ -14,6 +14,7 @@ export async function GET(context: APIContext) {
       description: note.summary,
       pubDate: note.date,
       link: note.url,
+      categories: note.tags.map((tag) => tag.name),
     })),
   });
 }
