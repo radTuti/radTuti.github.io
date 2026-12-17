@@ -11,7 +11,7 @@ npm run build    # writes dist/
 npm run preview  # serves dist/
 ```
 
-Every push to `master` deploys to GitHub Pages through [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+Every push to `main` deploys to GitHub Pages through [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
 
 ## Add a note
 
