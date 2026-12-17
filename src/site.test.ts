@@ -5,7 +5,7 @@ const valid = {
   name: 'tuti',
   title: 'tuti',
   heading: "hi, i'm tuti.",
-  pronouns: 'she/they.',
+  pronouns: 'she/they',
   intro: 'i ride bikes.',
   description: 'tuti: riding.',
   location: 'Squamish, British Columbia',
