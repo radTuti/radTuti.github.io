@@ -19,5 +19,6 @@
   "devDependencies": {
     "playwright-core": "^1.66.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "license": "MIT"
 }
