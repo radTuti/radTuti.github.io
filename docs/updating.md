@@ -62,4 +62,4 @@ Edit [src/data/lately.json](../src/data/lately.json):
 
 ## Update "elsewhere"
 
-Edit [src/data/elsewhere.json](../src/data/elsewhere.json). Each link has a `label` and an `href`, shown in order. Underline colours repeat every four links.
+Edit [src/data/elsewhere.json](../src/data/elsewhere.json). Each link has a `label` and an `href`, shown in order. Underline colours repeat every four links. A `mailto:` link shows like the others but is left out of the profile links the page gives search engines.
