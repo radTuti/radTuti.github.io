@@ -1,25 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import NoteItem from '../components/NoteItem.astro';
-import lately from '../data/lately.json';
+import latelyData from '../data/lately.json';
 import elsewhere from '../data/elsewhere.json';
 import { getNotes, SITE_DESCRIPTION } from '../lib';
+import { resolveLately } from '../lately';
 
-type Link = { text: string; href: string };
-
-function withLinks(text: string, links: Link[] = []) {
-  const parts: (string | Link)[] = [text];
-  for (const link of links) {
-    const needle = link.text.toLowerCase();
-    const i = parts.findIndex((p) => typeof p === 'string' && p.toLowerCase().includes(needle));
-    if (i === -1) throw new Error(`lately.json: "${link.text}" is not in its item's text`);
-    const s = parts[i] as string;
-    const start = s.toLowerCase().indexOf(needle);
-    const end = start + needle.length;
-    parts.splice(i, 1, s.slice(0, start), { text: s.slice(start, end), href: link.href }, s.slice(end));
-  }
-  return parts;
-}
+const lately = resolveLately(latelyData);
 
 const notes = await getNotes();
 
@@ -54,8 +41,8 @@ const jsonLd = {
           <li>
             <span class="label">{item.label}</span>
             <span>
-              {withLinks(item.text, item.links).map((part) =>
-                typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>,
+              {item.segments.map((segment) =>
+                typeof segment === 'string' ? segment : <a href={segment.href}>{segment.text}</a>,
               )}
             </span>
           </li>
