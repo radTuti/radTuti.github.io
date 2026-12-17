@@ -33,7 +33,7 @@ Edit [src/data/lately.json](../src/data/lately.json):
 
 - `updated` is the small label beside the heading, e.g. `"january 2027"`.
 - `items` is the list, in order. Each item has a `label` and a line of `text`. Label colours repeat every four items.
-- To link words in a line, add `links`. Each link's `text` must appear in the item's `text`. Capitals don't have to match; the page shows them as the line has them:
+- To link words in a line, add `links`. Each link's `text` must appear in the item's `text`. Capitals don't have to match; the page shows them as the line has them. Each `href` must start with `http://` or `https://`; the build fails and names the item if one is wrong or its text is missing:
 
 ```json
 {
