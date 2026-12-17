@@ -50,6 +50,12 @@ describe('tags', () => {
     );
   });
 
+  test('rejects a tag listed twice on one note', async () => {
+    await expect(getNotes([entry('first', '2014-05-01', ['ideas', 'ideas'])])).rejects.toThrow(
+      'notes: first: tag "ideas" is listed twice',
+    );
+  });
+
   test('groups notes by tag, newest first, in order of first use', async () => {
     const notes = await getNotes([
       entry('old', '2014-05-01', ['ideas', 'code']),

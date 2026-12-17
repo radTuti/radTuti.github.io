@@ -33,7 +33,7 @@ tags: [coming back, outside]
 the note itself, in markdown.
 ```
 
-`title`, `date` and `summary` are required; the build fails if one is missing. `tags` is optional. Each tag shows beside the date with a coloured dot and links to a page of every note with that tag, at `/tags/<tag>/` (`coming back` is served at `/tags/coming-back/`). A tag keeps the same colour everywhere. The build fails if two tags would share a page, such as `coming back` and `coming-back`. Notes show newest first on the home page, and in the RSS feed at `/feed.xml`.
+`title`, `date` and `summary` are required; the build fails if one is missing. `tags` is optional. Each tag shows beside the date with a coloured dot and links to a page of every note with that tag, at `/tags/<tag>/` (`coming back` is served at `/tags/coming-back/`). A tag keeps the same colour everywhere. The build fails if a note lists a tag twice, or if two tags would share a page, such as `coming back` and `coming-back`. Notes show newest first on the home page, and in the RSS feed at `/feed.xml`.
 
 ## Update "about"
 

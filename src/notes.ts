@@ -49,7 +49,10 @@ export function groupByTag(notes: Note[]): Tagged[] {
 }
 
 function toNote(entry: Entry): Note {
-  const { title, summary, date, tags } = entry.data;
+  const { title, summary, date } = entry.data;
+  const tags = entry.data.tags.map((name) => toTag(entry.id, name));
+  const repeat = tags.find((tag, i) => tags.findIndex((t) => t.slug === tag.slug) !== i);
+  if (repeat) throw new Error(`notes: ${entry.id}: tag "${repeat.name}" is listed twice`);
   return {
     id: entry.id,
     title,
@@ -58,7 +61,7 @@ function toNote(entry: Entry): Note {
     isoDate: date.toISOString().slice(0, 10),
     month: date.toLocaleDateString('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' }).toLowerCase(),
     url: `/notes/${entry.id}/`,
-    tags: tags.map((name) => toTag(entry.id, name)),
+    tags,
     entry,
   };
 }
