@@ -8,6 +8,6 @@ export default defineConfig({
   redirects: {
     '/articles/working-on-ideas': '/notes/working-on-ideas/',
     '/articles': '/',
-    '/about': '/',
+    '/about': '/#about',
   },
 });

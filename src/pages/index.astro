@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import NoteItem from '../components/NoteItem.astro';
+import aboutData from '../data/about.json';
 import latelyData from '../data/lately.json';
 import elsewhere from '../data/elsewhere.json';
 import { site } from '../site';
 import { getNotes } from '../notes';
 import { resolveLately } from '../lately';
+import { resolveAbout } from '../about';
 
+const about = resolveAbout(aboutData);
 const lately = resolveLately(latelyData);
 
 const notes = await getNotes();
@@ -29,6 +32,21 @@ const jsonLd = {
   <section class="hero">
     <h1>{site.heading}</h1>
     <p>{[site.pronouns, ...site.intro].map((line, i) => (i ? <><br />{line}</> : line))}</p>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">about</h2>
+    <p class="about-intro">{about.intro}</p>
+    <ul class="cards">
+      {
+        about.cards.map((card) => (
+          <li>
+            <h3>{card.label}</h3>
+            <p>{card.text}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section id="lately" aria-labelledby="lately-h">
