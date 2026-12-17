@@ -1,14 +1,50 @@
-#Tuti A.
+# tuti
 
-This is the source for my blog/site. View the [live website](http://radtuti.github.io)
+My small personal home on the internet: <https://radtuti.github.io>. Built with [Astro](https://astro.build) as a static site, with no client-side JavaScript.
 
-I currently use the [So Simple Theme](https://github.com/mmistakes/so-simple-theme)
+## Run it
 
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # writes dist/
+npm run preview  # serves dist/
+```
 
-#License & Copyright
-You are free to reuse any part of the structure, design and layout. 
-However, the contents below may not be used without my permission.
-* _posts/
-* images/
+Every push to `master` deploys to GitHub Pages through [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
 
-Copyright 2014 Tuti A.
+## Add a note
+
+Add a Markdown file to [src/content/notes/](src/content/notes/). The file name becomes the URL, so `first-snow.md` is served at `/notes/first-snow/`.
+
+```md
+---
+title: first snow
+date: 2026-12-20
+summary: one line that shows under the title on the home page.
+---
+
+the note itself, in markdown.
+```
+
+All three fields are required; the build fails if one is missing. Notes show newest first on the home page, and in the RSS feed at `/feed.xml`.
+
+## Update "lately"
+
+Edit [src/data/lately.json](src/data/lately.json):
+
+- `updated` is the small label beside the heading, e.g. `"january 2027"`.
+- `items` is the list, in order. Each item has a `label` and a line of `text`. Label colours repeat every four items.
+- To link words in a line, add `links`. Each link's `text` must appear exactly in the item's `text`:
+
+```json
+{
+  "label": "reading",
+  "text": "tranquility by tuesday and everything but money.",
+  "links": [{ "text": "tranquility by tuesday", "href": "https://example.com/book" }]
+}
+```
+
+## Copyright
+
+The code is free to reuse. The writing in `src/content/` and `src/data/` is mine, so please ask first.

@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteItem from '../components/NoteItem.astro';
+import lately from '../data/lately.json';
+import { getNotes, SITE_DESCRIPTION } from '../lib';
+
+type Link = { text: string; href: string };
+
+function withLinks(text: string, links: Link[] = []) {
+  const parts: (string | Link)[] = [text];
+  for (const link of links) {
+    const i = parts.findIndex((p) => typeof p === 'string' && p.includes(link.text));
+    if (i === -1) throw new Error(`lately.json: "${link.text}" is not in its item's text`);
+    const [before, ...after] = (parts[i] as string).split(link.text);
+    parts.splice(i, 1, before, link, after.join(link.text));
+  }
+  return parts;
+}
+
+const notes = await getNotes();
+
+const elsewhere = [
+  { label: 'instagram', href: 'https://instagram.com/neusoull' },
+  { label: 'github', href: 'https://github.com/radTuti' },
+  { label: 'linkedin', href: 'http://www.linkedin.com/in/tofunmi' },
+  { label: 'email', href: 'mailto:you@example.com' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'tuti',
+    url: Astro.site,
+    description: SITE_DESCRIPTION,
+    homeLocation: { '@type': 'Place', name: 'Squamish, British Columbia' },
+    sameAs: elsewhere.filter((l) => l.href.startsWith('http')).map((l) => l.href),
+  },
+};
+---
+
+<Base title="tuti" jsonLd={jsonLd}>
+  <section class="hero">
+    <h1>hi, i'm tuti.</h1>
+    <p>she/they.<br />i ride bikes &amp; boards, write software and read a lot, mostly in squamish.</p>
+  </section>
+
+  <section id="lately" aria-labelledby="lately-h">
+    <div class="section-head">
+      <h2 id="lately-h">lately</h2>
+      <p class="meta">updated {lately.updated}</p>
+    </div>
+    <ul class="list lately">
+      {
+        lately.items.map((item) => (
+          <li>
+            <span class="label">{item.label}</span>
+            <span>
+              {withLinks(item.text, item.links).map((part) =>
+                typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>,
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">notes</h2>
+    <ul class="list">
+      {notes.map((note) => <NoteItem note={note} />)}
+    </ul>
+  </section>
+
+  <section id="elsewhere" aria-labelledby="elsewhere-h">
+    <h2 id="elsewhere-h">elsewhere</h2>
+    <ul class="elsewhere">
+      {
+        elsewhere.map((link) => (
+          <li>
+            <a href={link.href} rel={link.href.startsWith('http') ? 'me' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

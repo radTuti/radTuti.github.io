@@ -1,0 +1,31 @@
+{
+  "updated": "december 2026",
+  "items": [
+    {
+      "label": "moving",
+      "text": "getting ready to start at a new gym in january. going slow on purpose."
+    },
+    {
+      "label": "reading",
+      "text": "tranquility by tuesday and everything but money.",
+      "links": [
+        {
+          "text": "tranquility by tuesday",
+          "href": "https://www.penguinrandomhouse.ca/books/676689/tranquility-by-tuesday-by-laura-vanderkam/9780593419007"
+        },
+        {
+          "text": "everything but money",
+          "href": "https://www.harpercollins.ca/9781443472180/everything-but-money/"
+        }
+      ]
+    },
+    {
+      "label": "outside",
+      "text": "trying out ice skating at the shipyards."
+    },
+    {
+      "label": "noticing",
+      "text": "[one small thing i've noticed lately]"
+    }
+  ]
+}

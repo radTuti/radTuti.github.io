@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getNotes, monthYear } from '../../lib';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const isoDate = note.data.date.toISOString().slice(0, 10);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: note.data.title,
+  description: note.data.summary,
+  datePublished: isoDate,
+  url: new URL(Astro.url.pathname, Astro.site),
+  author: { '@type': 'Person', name: 'tuti', url: Astro.site },
+};
+---
+
+<Base title={`${note.data.title} · tuti`} description={note.data.summary} type="article" jsonLd={jsonLd}>
+  <article class="note">
+    <header class="note-head">
+      <h1>{note.data.title}</h1>
+      <time class="meta" datetime={isoDate}>{monthYear(note.data.date)}</time>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="back"><a href="/#notes">← back to notes</a></p>
+  </article>
+</Base>
