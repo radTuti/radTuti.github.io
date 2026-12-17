@@ -10,6 +10,7 @@ const valid = {
   description: 'tuti: riding.',
   location: 'Squamish, British Columbia',
   footer: 'made slowly in squamish',
+  acknowledgement: 'i live on the territory of the Sḵwx̱wú7mesh Úxwumixw.',
 };
 
 describe('resolveSite', () => {

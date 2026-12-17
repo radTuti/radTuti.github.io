@@ -12,6 +12,7 @@ const siteSchema = z.object({
   description: z.string().min(1),
   location: z.string().min(1),
   footer: z.string().min(1),
+  acknowledgement: z.string().min(1),
 });
 
 export type Site = z.infer<typeof siteSchema>;
