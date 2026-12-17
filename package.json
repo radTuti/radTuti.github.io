@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "images": "node scripts/images.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -16,6 +17,7 @@
     "astro": "^7.5.2"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.0",
     "vitest": "^5.1.2"
   }
 }
