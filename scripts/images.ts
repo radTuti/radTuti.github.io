@@ -16,6 +16,8 @@ const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;
 
 const icon = `<body style="margin:0;background:#F4F0E6;display:grid;place-items:center;height:180px">${markSvg({ size: 162 })}</body>`;
 
+const email = `<body style="margin:0;background:transparent;display:grid;place-items:center;height:192px">${markSvg({ size: 192 })}</body>`;
+
 const og = `<style>
 @font-face{font-family:B;src:url(${pathToFileURL(join(fonts, 'bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2'))});font-weight:200 800}
 @font-face{font-family:N;src:url(${pathToFileURL(join(fonts, 'newsreader/files/newsreader-latin-opsz-normal.woff2'))});font-weight:200 800}
@@ -29,8 +31,9 @@ body{margin:0;background:#F4F0E6;color:#15171A;width:1200px;height:630px;display
 
 // Local fonts only load into a page opened from a file:// URL, not one set from about:blank.
 const pageDir = mkdtempSync(join(tmpdir(), 'tuti-images-'));
-const files = { icon: join(pageDir, 'icon.html'), og: join(pageDir, 'og.html') };
+const files = { icon: join(pageDir, 'icon.html'), email: join(pageDir, 'email.html'), og: join(pageDir, 'og.html') };
 writeFileSync(files.icon, icon);
+writeFileSync(files.email, email);
 writeFileSync(files.og, og);
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -39,6 +42,10 @@ const page = await browser.newPage();
 await page.setViewportSize({ width: 180, height: 180 });
 await page.goto(pathToFileURL(files.icon).href);
 await page.screenshot({ path: join(root, 'public/apple-touch-icon.png') });
+
+await page.setViewportSize({ width: 192, height: 192 });
+await page.goto(pathToFileURL(files.email).href);
+await page.screenshot({ path: join(root, 'public/logo-email.png'), omitBackground: true });
 
 await page.setViewportSize({ width: 1200, height: 630 });
 await page.goto(pathToFileURL(files.og).href);
