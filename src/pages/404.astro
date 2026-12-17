@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../site';
 ---
 
-<Base title="not found · tuti" jsonLd={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'not found' }}>
+<Base title={`not found · ${site.name}`} jsonLd={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'not found' }}>
   <section class="hero">
     <h1>nothing here.</h1>
     <p>this page wandered off. <a href="/">head home</a>.</p>
