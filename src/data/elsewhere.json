@@ -1,5 +1,14 @@
 [
-  { "label": "instagram", "href": "https://instagram.com/neusoull" },
-  { "label": "github", "href": "https://github.com/radTuti" },
-  { "label": "linkedin", "href": "http://www.linkedin.com/in/tofunmi" }
+  {
+    "label": "instagram",
+    "href": "https://instagram.com/neusoull"
+  },
+  {
+    "label": "github",
+    "href": "https://github.com/radTuti"
+  },
+  {
+    "label": "linkedin",
+    "href": "http://www.linkedin.com/in/tofunmi"
+  }
 ]
