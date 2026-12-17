@@ -45,6 +45,10 @@ Edit [src/data/lately.json](src/data/lately.json):
 }
 ```
 
+## Update "elsewhere"
+
+Edit [src/data/elsewhere.json](src/data/elsewhere.json). Each link has a `label` and an `href`, shown in order. Underline colours repeat every four links.
+
 ## Copyright
 
 The code is free to reuse. The writing in `src/content/` and `src/data/` is mine, so please ask first.

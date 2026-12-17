@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import NoteItem from '../components/NoteItem.astro';
 import lately from '../data/lately.json';
+import elsewhere from '../data/elsewhere.json';
 import { getNotes, SITE_DESCRIPTION } from '../lib';
 
 type Link = { text: string; href: string };
@@ -21,12 +22,6 @@ function withLinks(text: string, links: Link[] = []) {
 }
 
 const notes = await getNotes();
-
-const elsewhere = [
-  { label: 'instagram', href: 'https://instagram.com/neusoull' },
-  { label: 'github', href: 'https://github.com/radTuti' },
-  { label: 'linkedin', href: 'http://www.linkedin.com/in/tofunmi' },
-];
 
 const jsonLd = {
   '@context': 'https://schema.org',
