@@ -1,12 +1,13 @@
 ---
 import Logo from './Logo.astro';
+import { site } from '../site';
 ---
 
 <header class="wrap">
   <nav class="nav" aria-label="main">
-    <a class="brand" href="/" aria-label="tuti, home">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
       <Logo />
-      <span class="brand-word" aria-hidden="true">tuti</span>
+      <span class="brand-word" aria-hidden="true">{site.name}</span>
     </a>
     <ul class="nav-links">
       <li><a href="/#lately">lately</a></li>

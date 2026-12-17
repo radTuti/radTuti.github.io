@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import NoteItem from '../components/NoteItem.astro';
 import latelyData from '../data/lately.json';
 import elsewhere from '../data/elsewhere.json';
-import { SITE_DESCRIPTION } from '../lib';
+import { site } from '../site';
 import { getNotes } from '../notes';
 import { resolveLately } from '../lately';
 
@@ -16,19 +16,19 @@ const jsonLd = {
   '@type': 'ProfilePage',
   mainEntity: {
     '@type': 'Person',
-    name: 'tuti',
+    name: site.name,
     url: Astro.site,
-    description: SITE_DESCRIPTION,
-    homeLocation: { '@type': 'Place', name: 'Squamish, British Columbia' },
+    description: site.description,
+    homeLocation: { '@type': 'Place', name: site.location },
     sameAs: elsewhere.map((l) => l.href),
   },
 };
 ---
 
-<Base title="tuti" jsonLd={jsonLd}>
+<Base title={site.title} jsonLd={jsonLd}>
   <section class="hero">
-    <h1>hi, i'm tuti.</h1>
-    <p>she/they.<br />i ride bikes &amp; boards, write software and read a lot, mostly in squamish.</p>
+    <h1>{site.heading}</h1>
+    <p>{[site.pronouns, ...site.intro].map((line, i) => (i ? <><br />{line}</> : line))}</p>
   </section>
 
   <section id="lately" aria-labelledby="lately-h">

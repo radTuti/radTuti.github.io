@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getNotes } from '../../notes';
+import { site } from '../../site';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
@@ -18,11 +19,11 @@ const jsonLd = {
   description: note.summary,
   datePublished: note.isoDate,
   url: new URL(note.url, Astro.site),
-  author: { '@type': 'Person', name: 'tuti', url: Astro.site },
+  author: { '@type': 'Person', name: site.name, url: Astro.site },
 };
 ---
 
-<Base title={`${note.title} · tuti`} description={note.summary} type="article" jsonLd={jsonLd}>
+<Base title={`${note.title} · ${site.name}`} description={note.summary} type="article" jsonLd={jsonLd}>
   <article class="note">
     <header class="note-head">
       <h1>{note.title}</h1>

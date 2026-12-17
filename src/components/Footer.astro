@@ -1,10 +1,12 @@
 ---
+import { site } from '../site';
+
 const stripes = ['#C8452E', '#E08A6E', '#E3B23C', '#6FA055', '#3E9AA0', '#4F7FC0', '#8064B0'];
 ---
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p>made slowly in squamish</p>
+    <p>{site.footer}</p>
     <svg aria-hidden="true" viewBox="0 0 42 12" width="42" height="12">
       {stripes.map((fill, i) => <rect x={i * 6.25} y="0" width="4.5" height="12" rx="1.5" fill={fill} />)}
     </svg>
