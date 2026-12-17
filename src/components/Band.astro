@@ -1,0 +1,10 @@
+---
+interface Props {
+  muted?: boolean;
+}
+const { muted = false } = Astro.props;
+---
+
+<div class:list={['band', { 'band-muted': muted }]} aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
