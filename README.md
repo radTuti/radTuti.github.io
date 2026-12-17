@@ -8,4 +8,4 @@ To run it, update the site info, add a note, or update "lately" and "elsewhere",
 
 ## License
 
-The code is under the [MIT License](LICENSE). The writing in `src/content/` and `src/data/` is © 2014–2026 tuti, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): share and adapt it with credit, not for commercial use.
+The code is under the [MIT License](LICENSE). The writing in `src/content/` and `src/data/` is © 2014–2026 tuti, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): share and adapt it with credit, not for commercial use. The mark (`src/mark.ts`) and the images in `public/` are not covered by either license: all rights reserved.
