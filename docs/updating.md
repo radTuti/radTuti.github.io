@@ -7,6 +7,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # writes dist/
 npm run preview  # serves dist/
+npm run images   # redraws public/apple-touch-icon.png and public/og.png; needs Chrome
 ```
 
 Every push to `main` deploys to GitHub Pages through [.github/workflows/deploy.yml](../.github/workflows/deploy.yml).
