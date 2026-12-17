@@ -9,6 +9,22 @@ const { note } = Astro.props;
 
 <li class="note-item">
   <a class="note-title" href={note.url}>{note.title}</a>
-  <time class="meta" datetime={note.isoDate}>{note.month}</time>
+  <div class="note-meta">
+    <time class="meta" datetime={note.isoDate}>{note.month}</time>
+    {
+      note.tags.length > 0 && (
+        <ul class="tags" aria-label="tags">
+          {note.tags.map((tag) => (
+            <li>
+              <a class="tag meta" href={tag.url}>
+                <span class="tag-dot" style={{ background: tag.colour }} aria-hidden="true" />
+                {tag.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
   <p>{note.summary}</p>
 </li>

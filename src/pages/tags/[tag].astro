@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteItem from '../../components/NoteItem.astro';
+import { getNotes, groupByTag } from '../../notes';
+import { site } from '../../site';
+
+export async function getStaticPaths() {
+  return groupByTag(await getNotes()).map(({ tag, notes }) => ({ params: { tag: tag.slug }, props: { tag, notes } }));
+}
+
+const { tag, notes } = Astro.props;
+const title = `notes tagged ${tag.name}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  url: new URL(tag.url, Astro.site),
+};
+---
+
+<Base title={`${title} · ${site.name}`} description={`${site.name}'s notes tagged ${tag.name}.`} jsonLd={jsonLd}>
+  <section class="tagged" aria-labelledby="tagged-h">
+    <h1 id="tagged-h">
+      <span class="tag-dot" style={{ background: tag.colour }} aria-hidden="true"></span>
+      {title}
+    </h1>
+    <ul class="list">
+      {notes.map((note) => <NoteItem note={note} />)}
+    </ul>
+    <p class="back"><a href="/#notes">← all notes</a></p>
+  </section>
+</Base>

@@ -9,6 +9,13 @@
   --label-2: #46703a;
   --label-3: #2e6e73;
   --label-4: #3d5a80;
+  --band-1: #c8452e;
+  --band-2: #e08a6e;
+  --band-3: #e3b23c;
+  --band-4: #6fa055;
+  --band-5: #3e9aa0;
+  --band-6: #4f7fc0;
+  --band-7: #8064b0;
   --head: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Newsreader Variable', Newsreader, Georgia, serif;
   color-scheme: light dark;
@@ -129,13 +136,13 @@ p {
   flex: 1;
 }
 
-.band span:nth-child(1) { background: #c8452e; }
-.band span:nth-child(2) { background: #e08a6e; }
-.band span:nth-child(3) { background: #e3b23c; }
-.band span:nth-child(4) { background: #6fa055; }
-.band span:nth-child(5) { background: #3e9aa0; }
-.band span:nth-child(6) { background: #4f7fc0; }
-.band span:nth-child(7) { background: #8064b0; }
+.band span:nth-child(1) { background: var(--band-1); }
+.band span:nth-child(2) { background: var(--band-2); }
+.band span:nth-child(3) { background: var(--band-3); }
+.band span:nth-child(4) { background: var(--band-4); }
+.band span:nth-child(5) { background: var(--band-5); }
+.band span:nth-child(6) { background: var(--band-6); }
+.band span:nth-child(7) { background: var(--band-7); }
 
 .band-muted {
   opacity: 0.45;
@@ -221,6 +228,7 @@ p {
   font-size: 24px;
 }
 
+#about,
 #lately,
 #notes,
 #elsewhere {
@@ -233,6 +241,52 @@ p {
 
 #elsewhere {
   padding-bottom: 72px;
+}
+
+.about-intro {
+  max-width: var(--measure);
+  font-size: 22px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 3px solid;
+}
+
+/* Each row pairs a warm rule with a cool one. */
+.cards li:nth-child(4n + 1) { border-top-color: var(--band-1); }
+.cards li:nth-child(4n + 2) { border-top-color: var(--band-5); }
+.cards li:nth-child(4n + 3) { border-top-color: var(--band-3); }
+.cards li:nth-child(4n + 4) { border-top-color: var(--band-7); }
+
+.cards h3 {
+  margin: 0;
+  font-family: var(--head);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cards p {
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+@media (max-width: 559px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 .section-head {
@@ -306,6 +360,63 @@ p {
 
 .note-title:hover {
   text-decoration: underline;
+}
+
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+.tag:hover {
+  text-decoration: underline;
+}
+
+.tag-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.tagged {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 56px 0 72px;
+}
+
+.tagged h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tagged h1 .tag-dot {
+  width: 12px;
+  height: 12px;
 }
 
 .note-item p {
