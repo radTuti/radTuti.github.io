@@ -20,6 +20,7 @@ const jsonLd = {
   datePublished: note.isoDate,
   url: new URL(note.url, Astro.site),
   author: { '@type': 'Person', name: site.name, url: Astro.site },
+  keywords: note.tags.map((tag) => tag.name),
 };
 ---
 

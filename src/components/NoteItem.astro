@@ -16,7 +16,7 @@ const { note } = Astro.props;
         <ul class="tags" aria-label="tags">
           {note.tags.map((tag) => (
             <li>
-              <a class="tag meta" href={tag.url}>
+              <a class="tag meta" href={tag.url} aria-current={Astro.url.pathname === tag.url ? 'page' : undefined}>
                 <span class="tag-dot" style={{ background: tag.colour }} aria-hidden="true" />
                 {tag.name}
               </a>

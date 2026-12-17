@@ -10,6 +10,8 @@ export async function getStaticPaths() {
 
 const { tag, notes } = Astro.props;
 const title = `notes tagged ${tag.name}`;
+// A tag page with only a note or two repeats the home page list, so search engines skip it.
+const noindex = notes.length < 3;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -19,7 +21,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={`${title} · ${site.name}`} description={`${site.name}'s notes tagged ${tag.name}.`} jsonLd={jsonLd}>
+<Base title={`${title} · ${site.name}`} description={`${site.name}'s notes tagged ${tag.name}.`} jsonLd={jsonLd} noindex={noindex}>
   <section class="tagged" aria-labelledby="tagged-h">
     <h1 id="tagged-h">
       <span class="tag-dot" style={{ background: tag.colour }} aria-hidden="true"></span>
