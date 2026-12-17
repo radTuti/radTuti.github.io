@@ -4,6 +4,7 @@
   --muted: #5f5d58;
   --line: #d8d1c2;
   --hover: #8e2f1f;
+  --measure: 704px;
   --label-1: #8e2f1f;
   --label-2: #46703a;
   --label-3: #2e6e73;
@@ -94,7 +95,7 @@ p {
 
 .wrap {
   width: 100%;
-  max-width: 760px;
+  max-width: 880px;
   margin: 0 auto;
   padding: 0 28px;
 }
@@ -272,6 +273,7 @@ p {
 
 .lately > li > span:last-child {
   flex: 1 1 320px;
+  max-width: calc(var(--measure) - 130px);
 }
 
 .label {
@@ -307,6 +309,7 @@ p {
 }
 
 .note-item p {
+  max-width: var(--measure);
   font-size: 19px;
   line-height: 1.45;
 }
@@ -391,7 +394,7 @@ p {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 32px;
   padding-top: 24px;
   padding-bottom: 24px;
   font-size: 16px;
@@ -401,6 +404,39 @@ p {
 .footer-inner svg {
   display: block;
   flex-shrink: 0;
+}
+
+.made p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.made p svg:last-child {
+  margin-left: 10px;
+}
+
+.acknowledgement {
+  line-height: 1.45;
+}
+
+.made {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+@media (max-width: 819px) {
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .made {
+    margin-right: auto;
+  }
 }
 
 @media (max-width: 520px) {
@@ -423,4 +459,9 @@ p {
   .nav-links {
     gap: 20px;
   }
+
+  .acknowledgement br {
+    display: none;
+  }
+
 }

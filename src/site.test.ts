@@ -10,11 +10,12 @@ const valid = {
   description: 'tuti: riding.',
   location: 'Squamish, British Columbia',
   footer: 'made slowly in squamish',
+  acknowledgement: 'i live on the territory of the Sḵwx̱wú7mesh Úxwumixw.',
 };
 
 describe('resolveSite', () => {
-  test('returns valid site info, with intro as lines', () => {
-    expect(resolveSite(valid)).toEqual({ ...valid, intro: ['i ride bikes.'] });
+  test('returns valid site info, with intro and acknowledgement as lines', () => {
+    expect(resolveSite(valid)).toEqual({ ...valid, intro: [valid.intro], acknowledgement: [valid.acknowledgement] });
   });
 
   test('keeps a list of intro lines in order', () => {
