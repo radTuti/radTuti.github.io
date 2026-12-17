@@ -23,7 +23,8 @@ const jsonLd = {
     url: Astro.site,
     description: site.description,
     homeLocation: { '@type': 'Place', name: site.location },
-    sameAs: elsewhere.map((l) => l.href),
+    email: elsewhere.find((l) => l.href.startsWith('mailto:'))?.href,
+    sameAs: elsewhere.filter((l) => !l.href.startsWith('mailto:')).map((l) => l.href),
   },
 };
 ---
