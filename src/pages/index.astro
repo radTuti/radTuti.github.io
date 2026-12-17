@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import NoteItem from '../components/NoteItem.astro';
 import latelyData from '../data/lately.json';
 import elsewhere from '../data/elsewhere.json';
-import { getNotes, SITE_DESCRIPTION } from '../lib';
+import { SITE_DESCRIPTION } from '../lib';
+import { getNotes } from '../notes';
 import { resolveLately } from '../lately';
 
 const lately = resolveLately(latelyData);

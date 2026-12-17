@@ -1,5 +1,6 @@
 import type { APIContext } from 'astro';
-import { getNotes, SITE_DESCRIPTION } from '../lib';
+import { SITE_DESCRIPTION } from '../lib';
+import { getNotes } from '../notes';
 
 export async function GET({ site }: APIContext) {
   const notes = await getNotes();
@@ -12,7 +13,7 @@ export async function GET({ site }: APIContext) {
     '',
     '## notes',
     '',
-    ...notes.map((n) => `- [${n.data.title}](${new URL(`/notes/${n.id}/`, site)}): ${n.data.summary}`),
+    ...notes.map((n) => `- [${n.title}](${new URL(n.url, site)}): ${n.summary}`),
     '',
   ];
   return new Response(lines.join('\n'));

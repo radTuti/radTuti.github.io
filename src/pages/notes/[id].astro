@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getNotes, monthYear } from '../../lib';
+import { getNotes } from '../../notes';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
@@ -9,25 +9,24 @@ export async function getStaticPaths() {
 }
 
 const { note } = Astro.props;
-const { Content } = await render(note);
-const isoDate = note.data.date.toISOString().slice(0, 10);
+const { Content } = await render(note.entry);
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: note.data.title,
-  description: note.data.summary,
-  datePublished: isoDate,
-  url: new URL(Astro.url.pathname, Astro.site),
+  headline: note.title,
+  description: note.summary,
+  datePublished: note.isoDate,
+  url: new URL(note.url, Astro.site),
   author: { '@type': 'Person', name: 'tuti', url: Astro.site },
 };
 ---
 
-<Base title={`${note.data.title} · tuti`} description={note.data.summary} type="article" jsonLd={jsonLd}>
+<Base title={`${note.title} · tuti`} description={note.summary} type="article" jsonLd={jsonLd}>
   <article class="note">
     <header class="note-head">
-      <h1>{note.data.title}</h1>
-      <time class="meta" datetime={isoDate}>{monthYear(note.data.date)}</time>
+      <h1>{note.title}</h1>
+      <time class="meta" datetime={note.isoDate}>{note.month}</time>
     </header>
     <div class="prose">
       <Content />
