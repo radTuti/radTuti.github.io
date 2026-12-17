@@ -4,7 +4,7 @@ import { markSvg } from '../mark';
 interface Props {
   size?: number;
 }
-const { size = 46 } = Astro.props;
+const { size = 52 } = Astro.props;
 ---
 
-<Fragment set:html={markSvg({ size })} />
+<Fragment set:html={markSvg({ size, animated: true })} />
