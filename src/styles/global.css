@@ -403,17 +403,41 @@ p {
   flex-shrink: 0;
 }
 
+.made p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.made p svg:last-child {
+  margin-left: 10px;
+}
+
+.footer .wrap {
+  max-width: 880px;
+}
+
 .acknowledgement {
-  flex: 1 1 320px;
-  max-width: 30em;
   line-height: 1.45;
 }
 
 .made {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 12px;
   margin-left: auto;
+}
+
+@media (max-width: 819px) {
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .made {
+    margin-right: auto;
+  }
 }
 
 @media (max-width: 520px) {
@@ -436,4 +460,9 @@ p {
   .nav-links {
     gap: 20px;
   }
+
+  .acknowledgement br {
+    display: none;
+  }
+
 }

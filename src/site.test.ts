@@ -14,8 +14,8 @@ const valid = {
 };
 
 describe('resolveSite', () => {
-  test('returns valid site info, with intro as lines', () => {
-    expect(resolveSite(valid)).toEqual({ ...valid, intro: ['i ride bikes.'] });
+  test('returns valid site info, with intro and acknowledgement as lines', () => {
+    expect(resolveSite(valid)).toEqual({ ...valid, intro: [valid.intro], acknowledgement: [valid.acknowledgement] });
   });
 
   test('keeps a list of intro lines in order', () => {
