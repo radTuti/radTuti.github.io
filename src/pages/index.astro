@@ -9,10 +9,13 @@ type Link = { text: string; href: string };
 function withLinks(text: string, links: Link[] = []) {
   const parts: (string | Link)[] = [text];
   for (const link of links) {
-    const i = parts.findIndex((p) => typeof p === 'string' && p.includes(link.text));
+    const needle = link.text.toLowerCase();
+    const i = parts.findIndex((p) => typeof p === 'string' && p.toLowerCase().includes(needle));
     if (i === -1) throw new Error(`lately.json: "${link.text}" is not in its item's text`);
-    const [before, ...after] = (parts[i] as string).split(link.text);
-    parts.splice(i, 1, before, link, after.join(link.text));
+    const s = parts[i] as string;
+    const start = s.toLowerCase().indexOf(needle);
+    const end = start + needle.length;
+    parts.splice(i, 1, s.slice(0, start), { text: s.slice(start, end), href: link.href }, s.slice(end));
   }
   return parts;
 }

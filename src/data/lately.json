@@ -3,29 +3,41 @@
   "items": [
     {
       "label": "moving",
-      "text": "getting ready to start at a new gym in january. going slow on purpose."
+      "text": "getting ready to start at a new gym (STRONG) in january. going slow on purpose.",
+      "links": [
+        {
+          "text": "STRONG",
+          "href": "https://strongpilates.ca/"
+        }
+      ]
     },
     {
       "label": "reading",
-      "text": "tranquility by tuesday and everything but money.",
+      "text": "Tranquility by Tuesday and Everything But Money.",
       "links": [
         {
-          "text": "tranquility by tuesday",
+          "text": "Tranquility by Tuesday",
           "href": "https://www.penguinrandomhouse.ca/books/676689/tranquility-by-tuesday-by-laura-vanderkam/9780593419007"
         },
         {
-          "text": "everything but money",
+          "text": "Everything But Money",
           "href": "https://www.harpercollins.ca/9781443472180/everything-but-money/"
         }
       ]
     },
     {
       "label": "outside",
-      "text": "trying out ice skating at the shipyards."
+      "text": "getting into ice skating at The Shipyards.",
+      "links": [
+        {
+          "text": "The Shipyards",
+          "href": "https://www.cnv.org/Parks-Recreation/The-Shipyards/Skate-Plaza"
+        }
+      ]
     },
     {
       "label": "noticing",
-      "text": "[one small thing i've noticed lately]"
+      "text": "a daily movement alarm brings me back to the present."
     }
   ]
 }
