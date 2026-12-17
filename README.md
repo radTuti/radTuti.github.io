@@ -1,6 +1,6 @@
 # tuti
 
-My small personal home on the internet: <https://radtuti.github.io>. Built with [Astro](https://astro.build) as a static site, with no client-side JavaScript.
+My small personal home on the internet: <https://tofunmi.ca>. Built with [Astro](https://astro.build) as a static site, with no client-side JavaScript.
 
 ## Run it
 

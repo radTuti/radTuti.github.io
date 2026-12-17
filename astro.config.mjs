@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://radtuti.github.io',
+  site: 'https://tofunmi.ca',
   integrations: [sitemap()],
   build: { inlineStylesheets: 'always' },
   redirects: {
