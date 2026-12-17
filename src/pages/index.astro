@@ -26,7 +26,6 @@ const elsewhere = [
   { label: 'instagram', href: 'https://instagram.com/neusoull' },
   { label: 'github', href: 'https://github.com/radTuti' },
   { label: 'linkedin', href: 'http://www.linkedin.com/in/tofunmi' },
-  { label: 'email', href: 'mailto:you@example.com' },
 ];
 
 const jsonLd = {
@@ -38,7 +37,7 @@ const jsonLd = {
     url: Astro.site,
     description: SITE_DESCRIPTION,
     homeLocation: { '@type': 'Place', name: 'Squamish, British Columbia' },
-    sameAs: elsewhere.filter((l) => l.href.startsWith('http')).map((l) => l.href),
+    sameAs: elsewhere.map((l) => l.href),
   },
 };
 ---
@@ -83,7 +82,7 @@ const jsonLd = {
       {
         elsewhere.map((link) => (
           <li>
-            <a href={link.href} rel={link.href.startsWith('http') ? 'me' : undefined}>
+            <a href={link.href} rel="me">
               {link.label}
             </a>
           </li>
