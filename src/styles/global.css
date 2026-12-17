@@ -169,18 +169,68 @@ p {
 .logo {
   display: block;
   flex-shrink: 0;
+  overflow: visible;
 }
 
-.logo path.logo-ink {
-  stroke: var(--fg);
-}
-
-.logo circle.logo-ink {
+.logo .logo-ink {
   fill: var(--fg);
 }
 
-.logo stop.logo-ink {
-  stop-color: var(--fg);
+.logo .logo-dash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: logo-draw 0.5s ease-out forwards;
+}
+
+.logo .logo-start,
+.logo .logo-end {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: logo-pop 0.35s ease-out forwards;
+}
+
+.logo .logo-end {
+  animation-delay: 1.5s;
+}
+
+.logo .logo-walker {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+a:hover .logo .logo-walker,
+a:focus-visible .logo .logo-walker {
+  opacity: 1;
+}
+
+@keyframes logo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-pop {
+  60% {
+    transform: scale(1.2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo .logo-dash,
+  .logo .logo-start,
+  .logo .logo-end {
+    animation: none;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+
+  .logo .logo-walker {
+    display: none;
+  }
 }
 
 .brand-word {

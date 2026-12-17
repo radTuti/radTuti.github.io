@@ -14,7 +14,7 @@ const band = ['#C8452E', '#E08A6E', '#E3B23C', '#6FA055', '#3E9AA0', '#4F7FC0', 
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const icon = `<body style="margin:0;background:#F4F0E6;display:grid;place-items:center;height:180px">${markSvg({ size: 150 })}</body>`;
+const icon = `<body style="margin:0;background:#F4F0E6;display:grid;place-items:center;height:180px">${markSvg({ size: 162 })}</body>`;
 
 const og = `<style>
 @font-face{font-family:B;src:url(${pathToFileURL(join(fonts, 'bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2'))});font-weight:200 800}
