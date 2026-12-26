@@ -35,7 +35,7 @@ The dangers in life are not proof that we did something wrong, or that God does 
 
 I left the reading with two realizations:
 
-1. I am asking focusing on the wrong things.
+1. I am asking the wrong questions and focusing on the wrong things.
 
    It is so easy to ask what I did to deserve my current circumstances, but I won't be able to comprehend the answer due to my limited understanding of the vastness and complexity of creation.
 1. All I can do is bring my pain and grief straight to God.
