@@ -27,14 +27,26 @@ Job refuted their claim and demanded an explanation from God.
 When God did speak, none of what He said provided a direct explanation for Job's suffering.
 He showed Job the vastness and complexity of creation, and how limited human understanding is.
 
-Two things stand out to me in God's response to Job: the Behemoth and the Leviathan. These creatures are described in beautiful and awe-inspiring detail, yet they are considered among the most powerful and dangerous beings in creation.
+Two creatures stand out to me in God's response: the Behemoth and the Leviathan.
+They are among the most powerful and dangerous beings in creation, yet described with awe and delight.
+The world is good, ordered and beautiful, but also imperfect, wild and dangerous.
+The same fire that warms us and cooks our food can destroy homes and forests.
+The dangers in life are not proof that we did something wrong, or that God does not care.
 
-The world is good, ordered and beautiful, but it is also imperfect, wild and dangerous. For example, fire can provide warmth and cook food, but it can also destroy homes and forests. I left the reading with two realizations:
+I left the reading with two realizations:
 
-1. I am asking the wrong questions and focusing on the wrong things. It is so easy to ask what I did to deserve my current circumstances, but I won't be able to comprehend the answer due to my limited understanding of the vastness and complexity of creation.
-1. Rather than trying to get an explanation for my circumstances, I can argue, lament and ask hard questions as I bring my pain and grief straight to God, like Job did — albeit with a posture of humility.
+1. I am asking focusing on the wrong things.
+
+   It is so easy to ask what I did to deserve my current circumstances, but I won't be able to comprehend the answer due to my limited understanding of the vastness and complexity of creation.
+1. All I can do is bring my pain and grief straight to God.
+
+   I can argue, lament and ask hard questions, like Job did — albeit with a posture of humility.
 
 While Job teaches me what to do when life hurts, Ecclesiastes tells me that life is hevel — a Hebrew word often translated as "meaningless" but which actually refers to "breath", "vapour" or "smoke".
+
+> Everything is **hevel**
+>
+> _breath_, _vapour_, _smoke_
 
 Like vapour, life is fleeting and transient. I can see it and I can be surrounded by it but I cannot grasp it or hold onto it. It is easy to read it and feel a sense of despair at the futility of life, but that is the point — the brevity of life is exactly why we should cherish each moment and live with intention and gratitude. I grew up learning that the teacher was a cynic; in my latest reading, I view the teacher less as a cynic and more as a lighthouse guiding me to navigate the uncertainties and challenges of life.
 
@@ -42,9 +54,16 @@ Life is not fair! Regardless of how we act or behave, we are all subject to the 
 Death is the great equalizer that no one can escape. While that can make one feel small and powerless, it gives a much-needed perspective on how to live and prioritize what truly matters.
 The teacher keeps returning to a few practices that give me hope, and I am encouraged to embrace them:
 
-1. Accept that all of life is out of my control. While I can do certain things to try to stack the odds in my favour, ultimately I cannot control the outcomes.
-1. Enjoy the gifts of life: friends, family, a good meal, a sunny day. The last bit might be hard living in the Lower Mainland.
-1. Adopt a posture of total trust in God. That trust frees me to enjoy life as I experience it, not as I think it ought to be. My expectations of what life should be are hevel too.
+1. ### accept that all of life is out of my control.
+1. ### enjoy the gifts of life.
+   friendship, family, a good meal, a sunny day.
+
+   _the last bit might be hard living in the Lower Mainland._
+1. ### trust in God totally.
+   it frees me to enjoy life as I experience it,
+   not as I think it ought to be.
+
+   _my expectations are hevel anyways._
 
 Quite often, we only realize the fragility of life when faced with unexpected events, loss, or suffering.
 The more tragic part of these moments is that they are the only time we recognize the preciousness of life and the importance of cherishing it.
@@ -60,13 +79,17 @@ but also admits that awareness of those words is needed to live well. Awareness 
 Coincidentally, I have been reading [Tranquility by Tuesday](https://www.penguinrandomhouse.ca/books/676689/tranquility-by-tuesday-by-laura-vanderkam/9780593419007) which has provided a framework to help cultivate these lessons into practices.
 Here is how I am practising living as vapour:
 
-1. A daily devotional time to connect with God and reflect on His teachings.
-1. A daily reminder (with an alarm) that I am a living vapour.
-1. Check in with myself three times a week to reflect on three things:
-   1. What felt good or brought me joy.
-   1. What was hard.
-   1. What I am noticing about who I am becoming.
-1. A weekly session to reflect on the past week and plan my upcoming week.
-   1. What is currently on the schedule, and what was missed.
-   1. What my little adventure and big adventure will be this week.
-   1. One way I can be kind to myself.
+1. ### daily devotional
+   A time to connect with God and reflect on His teachings.
+1. ### daily reminder
+   I am a living vapour.
+1. ### check-ins
+   set 3-5 mins aside about 3x/week to reflect:
+   - What felt good or brought me joy.
+   - What was hard.
+   - What I am noticing about who I am becoming.
+1. ### weekly lookback + lookahead
+   reflect on the past week and plan my upcoming week:
+   - What is currently on the schedule, and what was missed.
+   - What my little adventure and big adventure will be this week.
+   - One way I can be kind to myself.
