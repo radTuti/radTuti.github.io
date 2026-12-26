@@ -7,7 +7,7 @@ summary: on rage, unanswered questions, and learning from Job and Ecclesiastes t
 ---
 
 I have slowly been reading through the Bible using one of [BibleProject](https://bibleproject.com)'s [reading plans](https://www.bible.com/reading-plans/80936-bibleproject-one-story-that-leads-to-jesus).
-This month, I found myself in the Wisdom books and I think this was the first time I connected strongly with the Book of Job and saw the messsage of Ecclesiastes in a new light.
+This month, I found myself in the Wisdom books and I think this was the first time I connected strongly with the Book of Job and saw the message of Ecclesiastes in a new light.
 
 Life has been pretty busy and overwhelming lately.
 When I get a moment to pause and rest, I find myself longing for the busyness again,
@@ -38,8 +38,6 @@ I left the reading with two realizations:
 1. I am asking the wrong questions and focusing on the wrong things.
 
    It is so easy to ask what I did to deserve my current circumstances, but I won't be able to comprehend the answer if it exists, due to my limited understanding of the vastness and complexity of creation.
-
-   It is so easy to ask what I did to deserve my current circumstances, but I won't be able to comprehend the answer if it exists, due to my limited understanding of the vastness and complexity of creation.
 1. When life hurts, I can bring my pain and grief straight to God.
 
    I can argue, lament and ask hard questions, like Job did — albeit with a posture of humility.
@@ -53,7 +51,7 @@ While Job teaches me what to do when life hurts, Ecclesiastes teaches me how to 
 
 Hevel is a Hebrew word often translated as "meaningless", but it literally means "breath", "vapour", or "smoke" alluding to its fleeting and transient nature. I can see it and I can be surrounded by it but I cannot grab it or hold onto it. It is easy to read Ecclesiastes and feel a sense of despair at the futility of life, but the brevity of everything in life should spark joy and be celebrated. I grew up learning that the teacher was a cynic; in my latest reading, I have come to view the teacher less as a cynic and more as a lighthouse guiding me to navigate the uncertainties and challenges of life.
 
-Life is not fair! Regardless of how we act or behave, we are have the same fate: death.
+Life is not fair! Regardless of how we act or behave, we all have the same fate: death.
 Death is a great equalizer that no one can escape and time is what ultimately defines our existence.
 It gives a much-needed perspective on how to live and prioritize what truly matters.
 Three overarching truths emerge from this perspective:
@@ -96,7 +94,7 @@ Here is how I am practising living as vapour:
 1. ### check-ins
    3 times per week, ~3-5 mins to reflect:
    - good: what felt good, what brought me joy.
-   - bad: what was hard, what did i struggle with.
+   - bad: what was hard, what I struggled with.
    - noticing: who I am becoming, how I am changing.
 1. ### alignment
    weekly, ~20 mins as a look back and look ahead to reflect:
