@@ -30,6 +30,8 @@ const jsonLd = {
 ---
 
 <Base title={site.title} jsonLd={jsonLd}>
+  <img slot="backdrop" class="hero-cloud" src="/images/cloud.svg" alt="" />
+
   <section class="hero">
     <h1>{site.heading}</h1>
     <p>{[site.pronouns, ...site.intro].map((line, i) => (i ? <><br />{line}</> : line))}</p>

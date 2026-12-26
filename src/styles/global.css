@@ -64,8 +64,18 @@ body {
   line-height: 1.5;
 }
 
-main {
+.page {
+  position: relative;
+  /* Keeps the raised header below the skip link. */
+  isolation: isolate;
   flex-grow: 1;
+  overflow: hidden;
+}
+
+.page > header,
+.page > main {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -130,6 +140,7 @@ p {
 .band {
   display: flex;
   height: 10px;
+  opacity: 0.45;
 }
 
 .band span {
@@ -143,10 +154,6 @@ p {
 .band span:nth-child(5) { background: var(--band-5); }
 .band span:nth-child(6) { background: var(--band-6); }
 .band span:nth-child(7) { background: var(--band-7); }
-
-.band-muted {
-  opacity: 0.45;
-}
 
 .nav {
   display: flex;
@@ -166,70 +173,79 @@ p {
   text-decoration: none;
 }
 
-.logo {
+.tv {
   display: block;
   flex-shrink: 0;
   overflow: visible;
 }
 
-.logo .logo-ink {
+.tv circle {
   fill: var(--fg);
 }
 
-.logo .logo-dash {
+.tv :not(.h) {
+  pointer-events: none;
+}
+
+.tv .s {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: logo-draw 0.5s ease-out forwards;
+  animation: tv-draw 0.5s ease-out forwards;
+  transition: opacity 1.6s ease 0.3s;
 }
 
-.logo .logo-start,
-.logo .logo-end {
+.tv .p {
+  stroke-width: 9;
+  opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  transform: scale(0);
-  animation: logo-pop 0.35s ease-out forwards;
+  transition:
+    opacity 1.6s ease,
+    transform 1.6s ease;
 }
 
-.logo .logo-end {
-  animation-delay: 1.5s;
+.tv .h {
+  stroke: transparent;
+  /* Wider areas overlap, so the wrong dash would react. */
+  stroke-width: 10;
+  pointer-events: stroke;
 }
 
-.logo .logo-walker {
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-a:hover .logo .logo-walker,
-a:focus-visible .logo .logo-walker {
-  opacity: 1;
-}
-
-@keyframes logo-draw {
+@keyframes tv-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes logo-pop {
-  60% {
-    transform: scale(1.2);
+@media (hover: hover) {
+  .tv .d:has(.h:hover) .s {
+    opacity: 0;
+    transition: opacity 0.25s ease;
   }
-  to {
-    transform: scale(1);
+
+  .tv .d:has(.h:hover) .p {
+    opacity: 0.5;
+    transform: translateY(-4px) scale(1.35);
+    transition:
+      opacity 0.3s ease,
+      transform 1.2s ease-out;
+  }
+
+  .tv .d:has(.h:hover) + .d .s,
+  .tv .d:has(+ .d .h:hover) .s {
+    opacity: 0.25;
+    transition: opacity 0.35s ease;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo .logo-dash,
-  .logo .logo-start,
-  .logo .logo-end {
+  .tv .s {
     animation: none;
     stroke-dashoffset: 0;
-    transform: none;
   }
 
-  .logo .logo-walker {
-    display: none;
+  .tv .p {
+    transform: none !important;
   }
 }
 
@@ -258,6 +274,38 @@ a:focus-visible .logo .logo-walker {
 
 .nav-links a:hover {
   text-decoration: underline;
+}
+
+.hero-cloud {
+  position: absolute;
+  top: 10px;
+  right: -290px;
+  z-index: 0;
+  width: 840px;
+  max-width: none;
+  pointer-events: none;
+  animation: cloud-float 20s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-float {
+  to {
+    transform: translate(-14px, -18px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-cloud {
+    top: 40px;
+    right: -260px;
+    width: 520px;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cloud {
+    animation: none;
+  }
 }
 
 .hero {
@@ -570,11 +618,11 @@ a:focus-visible .logo .logo-walker {
 .made p {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .made p svg:last-child {
-  margin-left: 10px;
+  margin-left: 14px;
 }
 
 .acknowledgement {
@@ -624,5 +672,4 @@ a:focus-visible .logo .logo-walker {
   .acknowledgement br {
     display: none;
   }
-
 }

@@ -33,5 +33,5 @@ tuti's logo: one meandering line that draws a lowercase t, ending in a colour fa
 _Avoid_: logo, icon, brand
 
 **Band**:
-The strip of seven equal colour stripes at the top and bottom of every page.
+The strip of seven equal colour stripes at the bottom of every page.
 _Avoid_: rainbow, stripe bar
