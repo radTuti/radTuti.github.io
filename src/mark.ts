@@ -1,5 +1,4 @@
 const INK = '#15171A';
-const TRAIL = 'M20 42 C30 34, 40 46, 52 40 C64 34, 66 12, 54 12 C44 12, 44 24, 45 34 L43 64 C42 78, 50 83, 59 77';
 
 const DASHES: [colour: string, d: string][] = [
   ["#C8452E", "M31.36 39.43 L31.61 39.48 L31.87 39.52 L32.13 39.57 L32.39 39.62 L32.64 39.67 L32.90 39.72 L33.16 39.77 L33.42 39.83 L33.68 39.89 L33.94 39.95 L34.20 40.00 L34.46 40.06 L34.73 40.13 L34.99 40.19 L35.25 40.25 L35.51 40.31 L35.78 40.38 L36.04 40.44 L36.30 40.50 L36.57 40.56 L36.83 40.63 L37.10 40.69 L37.36 40.75 L37.63 40.81 L37.90 40.87 L38.16 40.93 L38.43 40.99 L38.70 41.05 L38.97 41.11 L39.24 41.16 L39.51 41.21 L39.78 41.26 L40.05 41.31 L40.32 41.36 L40.59 41.41 L40.87 41.45 L41.14 41.49 L41.41 41.53 L41.69 41.57 L41.96 41.60 L42.24 41.63 L42.51 41.66 L42.79 41.68 L43.07 41.70 L43.34 41.72 L43.62 41.73 L43.90 41.74 L44.18 41.75 L44.46 41.75"],
@@ -21,27 +20,41 @@ interface MarkOptions {
   size: number;
   css?: string;
   weight?: keyof typeof WEIGHTS;
-  animated?: boolean;
 }
 
-export function markSvg({ size, css, weight = 'regular', animated = false }: MarkOptions): string {
+export function markSvg({ size, css, weight = 'regular' }: MarkOptions): string {
   const { stroke, dot } = WEIGHTS[weight];
   const style = css ? `<style>${css}</style>` : '';
+  const dashes = DASHES.map(([colour, d]) => `<path d="${d}" stroke="${colour}" stroke-width="${stroke}"></path>`);
+  return frame('logo', size, dot, style, dashes);
+}
+
+// Each dash has a line, the puff it turns into, and a wide clear path that catches the pointer.
+export function vapourSvg(size: number): string {
+  const { stroke, dot } = WEIGHTS.regular;
+  // A box-relative region would clip the near-vertical dashes, whose boxes have almost no width.
+  const puff =
+    '<filter id="tv-puff" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="2"></feTurbulence>' +
+    '<feDisplacementMap in="SourceGraphic" scale="12"></feDisplacementMap>' +
+    '<feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>';
   const dashes = DASHES.map(([colour, d], i) => {
-    const draw = animated ? ` class="logo-dash" pathLength="1" style="animation-delay:${(0.3 + i * 0.16).toFixed(2)}s"` : '';
-    return `<path${draw} d="${d}" fill="none" stroke="${colour}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"></path>`;
-  }).join('');
-  const walker = animated
-    ? `<circle class="logo-ink logo-walker" r="2.8" fill="${INK}"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" path="${TRAIL}"></animateMotion></circle>`
-    : '';
-  const dotClass = (end: string) => (animated ? `logo-ink logo-${end}` : 'logo-ink');
+    const delay = (0.3 + i * 0.16).toFixed(2);
+    return (
+      `<g class="d"><path class="s" pathLength="1" style="animation-delay:${delay}s" stroke="${colour}" stroke-width="${stroke}" d="${d}"></path>` +
+      `<path class="p" filter="url(#tv-puff)" stroke="${colour}" d="${d}"></path><path class="h" d="${d}"></path></g>`
+    );
+  });
+  return frame('tv', size, dot, `<defs>${puff}</defs>`, dashes);
+}
+
+function frame(className: string, size: number, dot: number, head: string, dashes: string[]): string {
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" class="logo" aria-hidden="true" viewBox="0 0 100 100" width="${size}" height="${size}">${style}` +
-    `<g transform="translate(10 5)">` +
-    `<circle class="${dotClass('start')}" cx="20" cy="42" r="${dot}" fill="${INK}"></circle>` +
-    dashes +
-    `<circle class="${dotClass('end')}" cx="59" cy="77" r="${dot}" fill="${INK}"></circle>` +
-    walker +
+    `<svg xmlns="http://www.w3.org/2000/svg" class="${className}" aria-hidden="true" viewBox="0 0 100 100" width="${size}" height="${size}">${head}` +
+    `<g transform="translate(10 5)" fill="none" stroke-linecap="round" stroke-linejoin="round">` +
+    `<circle class="logo-ink" cx="20" cy="42" r="${dot}" fill="${INK}"></circle>` +
+    dashes.join('') +
+    `<circle class="logo-ink" cx="59" cy="77" r="${dot}" fill="${INK}"></circle>` +
     `</g></svg>`
   );
 }

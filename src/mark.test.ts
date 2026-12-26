@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { markSvg } from './mark';
+import { markSvg, vapourSvg } from './mark';
 
 describe('markSvg', () => {
   test('draws at the given size', () => {
@@ -13,12 +13,9 @@ describe('markSvg', () => {
   });
 
   test('tags every ink part so css can recolour it', () => {
-    for (const animated of [false, true]) {
-      const svg = markSvg({ size: 46, animated });
-      const inkParts = svg.match(/<[a-z]+ [^>]*#15171A[^>]*>/g) ?? [];
-      expect(inkParts).toHaveLength(animated ? 3 : 2);
-      for (const part of inkParts) expect(part).toMatch(/class="logo-ink[ "]/);
-    }
+    const inkParts = markSvg({ size: 46 }).match(/<[a-z]+ [^>]*#15171A[^>]*>/g) ?? [];
+    expect(inkParts).toHaveLength(2);
+    for (const part of inkParts) expect(part).toContain('class="logo-ink"');
   });
 
   test('bold weight thickens strokes and dots', () => {
@@ -27,19 +24,22 @@ describe('markSvg', () => {
     expect(svg).toContain('r="5"');
   });
 
-  test('adds draw-in hooks and the walker only when animated', () => {
-    expect(markSvg({ size: 52 })).not.toMatch(/logo-dash|logo-walker|animateMotion/);
-    const svg = markSvg({ size: 52, animated: true });
-    expect(svg.match(/class="logo-dash" pathLength="1"/g)).toHaveLength(7);
-    expect(svg).toContain('style="animation-delay:1.26s"');
-    expect(svg).toContain('<animateMotion');
-  });
-
   test('uses no ids, so the mark can appear twice on a page', () => {
-    expect(markSvg({ size: 52, animated: true })).not.toMatch(/\sid=/);
+    expect(markSvg({ size: 52 })).not.toMatch(/\sid=/);
   });
 
   test('puts css inside the svg when given', () => {
     expect(markSvg({ size: 100, css: 'path{stroke:red}' })).toContain('<style>path{stroke:red}</style><g');
+  });
+});
+
+describe('vapourSvg', () => {
+  test('draws the same dots and dashes as the still mark', () => {
+    const still = markSvg({ size: 52 });
+    const vapour = vapourSvg(52);
+    expect(vapour.match(/<circle [^>]*>/g)).toEqual(still.match(/<circle [^>]*>/g));
+    const lines = vapour.match(/<path class="s"[^>]*>/g) ?? [];
+    expect(lines.map((line) => line.match(/ d="[^"]+"/)![0])).toEqual(still.match(/ d="[^"]+"/g));
+    for (const line of lines) expect(line).toContain('stroke-width="3.6"');
   });
 });

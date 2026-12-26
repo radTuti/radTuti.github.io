@@ -50,12 +50,14 @@ const ogImage = new URL('/og.png', Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">skip to content</a>
-    <Band />
-    <Header />
-    <main id="main" class="wrap">
-      <slot />
-    </main>
+    <div class="page">
+      <slot name="backdrop" />
+      <Header />
+      <main id="main" class="wrap">
+        <slot />
+      </main>
+    </div>
     <Footer />
-    <Band muted />
+    <Band />
   </body>
 </html>
