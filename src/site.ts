@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { checkData } from './page-data.ts';
 import data from './data/site.json' with { type: 'json' };
 
 const lines = z
@@ -20,12 +21,7 @@ const siteSchema = z.object({
 export type Site = z.infer<typeof siteSchema>;
 
 export function resolveSite(raw: unknown): Site {
-  const parsed = siteSchema.safeParse(raw);
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    throw new Error(`site.json: ${issue.path.join('.') || 'file'}: ${issue.message}`);
-  }
-  return parsed.data;
+  return checkData('site.json', siteSchema, raw);
 }
 
 export const site = resolveSite(data);

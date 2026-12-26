@@ -3,14 +3,16 @@ import Base from '../layouts/Base.astro';
 import NoteItem from '../components/NoteItem.astro';
 import aboutData from '../data/about.json';
 import latelyData from '../data/lately.json';
-import elsewhere from '../data/elsewhere.json';
+import elsewhereData from '../data/elsewhere.json';
 import { site } from '../site';
 import { getNotes } from '../notes';
 import { resolveLately } from '../lately';
 import { resolveAbout } from '../about';
+import { resolveElsewhere } from '../elsewhere';
 
 const about = resolveAbout(aboutData);
 const lately = resolveLately(latelyData);
+const elsewhere = resolveElsewhere(elsewhereData);
 
 const notes = await getNotes();
 
@@ -23,8 +25,8 @@ const jsonLd = {
     url: Astro.site,
     description: site.description,
     homeLocation: { '@type': 'Place', name: site.location },
-    email: elsewhere.find((l) => l.href.startsWith('mailto:'))?.href,
-    sameAs: elsewhere.filter((l) => !l.href.startsWith('mailto:')).map((l) => l.href),
+    email: elsewhere.email,
+    sameAs: elsewhere.profiles,
   },
 };
 ---
@@ -84,7 +86,7 @@ const jsonLd = {
     <h2 id="elsewhere-h">elsewhere</h2>
     <ul class="elsewhere">
       {
-        elsewhere.map((link) => (
+        elsewhere.links.map((link) => (
           <li>
             <a href={link.href} rel="me">
               {link.label}
