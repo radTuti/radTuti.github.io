@@ -1,0 +1,138 @@
+:root {
+  --bg: #f4f0e6;
+  --fg: #15171a;
+  --muted: #5f5d58;
+  --line: #d8d1c2;
+  --hover: #8e2f1f;
+  --measure: 704px;
+  --label-1: #8e2f1f;
+  --label-2: #46703a;
+  --label-3: #2e6e73;
+  --label-4: #3d5a80;
+  --gold: #8c6512;
+  --head: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: 'Newsreader Variable', Newsreader, Georgia, serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --fg: #f4f0e6;
+    --muted: #a8a398;
+    --line: #3a3b3c;
+    --hover: var(--band-2);
+    --label-1: var(--band-2);
+    --label-2: var(--band-4);
+    --label-3: var(--band-5);
+    --label-4: #7fa3d6;
+    --gold: var(--band-3);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.page {
+  position: relative;
+  /* Keeps the raised header below the skip link. */
+  isolation: isolate;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.page > header,
+.page > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* A note's cover reaches up behind the nav. */
+.page > header {
+  z-index: 2;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--hover);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  padding: 8px 14px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--head);
+  font-size: 16px;
+  z-index: 1;
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+.skip:hover {
+  color: var(--bg);
+}
