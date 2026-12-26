@@ -85,17 +85,21 @@ so I will rather spend it living with awareness and embracing the moments I have
 Coincidentally, I have been reading [Tranquility by Tuesday](https://www.penguinrandomhouse.ca/books/676689/tranquility-by-tuesday-by-laura-vanderkam/9780593419007) which has guided me to a framework I plan to use in my daily life.
 Here is how I am practising living as vapour:
 
-1. ### daily devotional
-   A time to connect with God and reflect on His teachings.
-1. ### daily reminder
+1. ### devotional
+   each morning, ~10-15 mins:
+   - start with a prayer of gratitude.
+   - read scripture, and reflect on God's teachings.
+   - end with a prayer of longing.
+1. ### affirmation
+   each day, ~1 min:
    I am a living vapour.
 1. ### check-ins
-   set 3-5 mins aside about 3x/week to reflect:
-   - What felt good or brought me joy.
-   - What was hard.
-   - What I am noticing about who I am becoming.
-1. ### weekly lookback + lookahead
-   reflect on the past week and plan my upcoming week:
-   - What is currently on the schedule, and what was missed.
-   - What my little adventure and big adventure will be this week.
-   - One way I can be kind to myself.
+   3 times per week, ~3-5 mins to reflect:
+   - good: what felt good, what brought me joy.
+   - bad: what was hard, what did i struggle with.
+   - noticing: who I am becoming, how I am changing.
+1. ### alignment
+   weekly, ~20 mins as a look back and look ahead to reflect:
+   - schedule: what happened, what will happen, what was missed.
+   - adventure: one little adventure and one big adventure.
+   - kindness: one way I can be kind to myself.
