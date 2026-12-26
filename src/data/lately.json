@@ -12,32 +12,22 @@
       ]
     },
     {
-      "label": "reading",
-      "text": "Tranquility by Tuesday and Everything But Money.",
+      "label": "listening",
+      "text": "Software Engineering Daily",
       "links": [
         {
-          "text": "Tranquility by Tuesday",
-          "href": "https://www.penguinrandomhouse.ca/books/676689/tranquility-by-tuesday-by-laura-vanderkam/9780593419007"
-        },
-        {
-          "text": "Everything But Money",
-          "href": "https://www.harpercollins.ca/9781443472180/everything-but-money/"
+          "text": "Software Engineering Daily",
+          "href": "https://podcasts.apple.com/ca/podcast/software-engineering-daily/id1019576853"
         }
       ]
     },
     {
       "label": "learning",
-      "text": "ice skating at The Shipyards.",
-      "links": [
-        {
-          "text": "The Shipyards",
-          "href": "https://www.cnv.org/Parks-Recreation/The-Shipyards/Skate-Plaza"
-        }
-      ]
+      "text": "daily practices and rituals for living intentionally."
     },
     {
       "label": "noticing",
-      "text": "a daily movement alarm brings me back to the present."
+      "text": "the only thing I can control is my response to life."
     }
   ]
 }
