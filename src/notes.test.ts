@@ -1,11 +1,14 @@
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
-import { describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { getNotes, groupByTag } from './notes';
 
-function entry(id: string, date: string, tags: string[] = []) {
+function entry(id: string, date: string, tags: string[] = [], cover?: string) {
   return {
     id,
-    data: { title: `title ${id}`, summary: `summary ${id}`, date: new Date(date), tags },
+    data: { title: `title ${id}`, summary: `summary ${id}`, date: new Date(date), tags, cover, coverAlt: '' },
   } as CollectionEntry<'notes'>;
 }
 
@@ -30,6 +33,49 @@ describe('getNotes', () => {
     const [note] = await getNotes([e]);
     expect(note).toMatchObject({ title: 'title first', summary: 'summary first', entry: e });
   });
+});
+
+describe('covers', () => {
+  let site: string;
+  const withCover = (cover?: string) => getNotes([entry('first', '2014-05-01', [], cover)]);
+  const draw = (svg: string) => writeFileSync(join(site, 'public/a.svg'), svg);
+
+  beforeEach(() => {
+    site = mkdtempSync(join(tmpdir(), 'tuti-covers-'));
+    mkdirSync(join(site, 'public'));
+    vi.spyOn(process, 'cwd').mockReturnValue(site);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    rmSync(site, { recursive: true });
+  });
+
+  test('leaves the cover out when a note has none', async () => {
+    expect((await withCover())[0].cover).toBeUndefined();
+  });
+
+  test('keeps a still cover', async () => {
+    draw('<svg><circle r="4"/></svg>');
+    expect((await withCover('/a.svg'))[0].cover).toEqual({ src: '/a.svg', alt: '' });
+  });
+
+  test('keeps a moving cover that can stop', async () => {
+    draw('<svg><style>@keyframes a{}#still:target *{animation:none}</style></svg>');
+    expect((await withCover('/a.svg'))[0].cover).toEqual({ src: '/a.svg', alt: '' });
+  });
+
+  test('rejects a cover that is not in public', async () => {
+    await expect(withCover('/typo.svg')).rejects.toThrow('notes: first: cover "/typo.svg" is not in public/');
+  });
+
+  test.each(['<style>@keyframes a{}</style>', '<animate attributeName="r"/>'])(
+    'rejects a moving cover that cannot stop: %s',
+    async (inner) => {
+      draw(`<svg>${inner}</svg>`);
+      await expect(withCover('/a.svg')).rejects.toThrow('notes: first: cover "/a.svg" moves');
+    },
+  );
 });
 
 describe('tags', () => {

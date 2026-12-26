@@ -1,4 +1,5 @@
 ---
+cover: /images/covers/fog.svg
 title: living as vapour
 date: 2026-12-26
 tags: [reading, spirituality, practices]

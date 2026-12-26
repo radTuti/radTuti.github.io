@@ -9,6 +9,7 @@
   --label-2: #46703a;
   --label-3: #2e6e73;
   --label-4: #3d5a80;
+  --gold: #8c6512;
   --band-1: #c8452e;
   --band-2: #e08a6e;
   --band-3: #e3b23c;
@@ -32,6 +33,7 @@
     --label-2: #6fa055;
     --label-3: #3e9aa0;
     --label-4: #7fa3d6;
+    --gold: #e3b23c;
   }
 }
 
@@ -76,6 +78,11 @@ body {
 .page > main {
   position: relative;
   z-index: 1;
+}
+
+/* A note's cover reaches up behind the nav. */
+.page > header {
+  z-index: 2;
 }
 
 a {
@@ -448,6 +455,41 @@ p {
   gap: 4px;
 }
 
+.note-row.has-cover {
+  position: relative;
+  --tint: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  background: linear-gradient(90deg, var(--bg), var(--tint) 45%);
+}
+
+.note-row.has-cover > :not(picture) {
+  position: relative;
+}
+
+.note-row picture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.note-cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 100%;
+  opacity: 0.75;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+
+/* Tags run over the cover at this width; a stronger one drops them below 4.5:1 contrast. */
+@media (max-width: 640px) {
+  .note-cover {
+    opacity: 0.22;
+  }
+}
+
 .note-title {
   font-size: 28px;
   font-style: italic;
@@ -548,7 +590,36 @@ p {
 .elsewhere li:nth-child(4n + 4) a { text-decoration-color: #8064b0; }
 
 .note {
+  position: relative;
+  isolation: isolate;
   padding: 56px 0 72px;
+}
+
+/* Spans the window from the top of the page, behind the nav and the title. */
+.note-art {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  max-width: none;
+  height: 460px;
+  object-fit: cover;
+  pointer-events: none;
+  transform: translateX(-50%);
+  /* Fades out downwards, and stays thin on the left so the title and date keep their contrast. */
+  -webkit-mask-image: linear-gradient(#000 50%, transparent), var(--thin-left);
+  mask-image: linear-gradient(#000 50%, transparent), var(--thin-left);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  --thin-left: linear-gradient(90deg, rgb(0 0 0 / 0.3) calc(50% - 280px), #000 calc(50% + 160px));
+}
+
+@media (max-width: 640px) {
+  .note-art {
+    top: -180px;
+    --thin-left: linear-gradient(90deg, rgb(0 0 0 / 0.25) 35%, #000);
+  }
 }
 
 .note-head {
@@ -571,6 +642,7 @@ p {
 
 .prose {
   max-width: 34em;
+  --marker: var(--label-1);
 }
 
 .prose > * + * {
@@ -579,7 +651,123 @@ p {
 
 .prose ol,
 .prose ul {
-  padding-left: 1.4em;
+  padding-left: 1.1em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose :is(ol, ul) li::marker {
+  color: var(--marker);
+}
+
+.prose ul li + li {
+  margin-top: 2px;
+}
+
+.prose > hr {
+  height: 14px;
+  margin: 1.4em 0;
+  border: 0;
+  background: url('/images/divider.svg') center / contain no-repeat;
+}
+
+.prose > blockquote {
+  margin: 1.6em clamp(16px, 5vw, 40px);
+  padding: 0;
+  font-style: italic;
+  text-wrap: balance;
+}
+
+.prose > blockquote,
+.prose > blockquote > h3 {
+  font-size: clamp(25px, 4vw, 30px);
+  line-height: 1.3;
+}
+
+.prose > blockquote > p:first-child strong {
+  font-weight: inherit;
+}
+
+@counter-style note-words {
+  system: fixed;
+  symbols: 'one' 'two' 'three' 'four' 'five' 'six' 'seven' 'eight' 'nine' 'ten';
+  suffix: '';
+}
+
+.prose > ol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-block: 1.4em;
+  padding: 0;
+  list-style: none;
+  counter-reset: note;
+}
+
+.prose > ol > li {
+  position: relative;
+  padding-left: 84px;
+  counter-increment: note;
+}
+
+.prose > ol > li::before {
+  content: counter(note, note-words);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--head);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 33px;
+  color: var(--marker);
+}
+
+.prose > ol > li:nth-child(4n + 2) { --marker: var(--label-2); }
+.prose > ol > li:nth-child(4n + 3) { --marker: var(--label-3); }
+.prose > ol > li:nth-child(4n + 4) { --marker: var(--label-4); }
+
+:is(.prose > ol > li, .prose > blockquote) > h3 {
+  margin: 0 0 4px;
+  font-family: var(--body);
+  font-weight: 600;
+}
+
+.prose > ol > li > h3 {
+  font-size: 21px;
+  line-height: 33px;
+}
+
+:is(.prose > ol > li, .prose > blockquote) > h3 ~ p {
+  margin: 0;
+}
+
+:is(.prose > ol > li, .prose > blockquote) > p + p {
+  margin-top: 8px;
+}
+
+:is(.prose > ol > li, .prose > blockquote) strong {
+  color: var(--gold);
+}
+
+.prose > ol > li :is(ol, ul) {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+:is(.prose > ol > li, .prose > blockquote):has(> h3),
+:is(.prose > ol > li, .prose > blockquote) > h3 ~ :is(ol, ul),
+.prose > blockquote > p + p {
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .prose > ol > li {
+    padding-left: 62px;
+  }
 }
 
 .back {

@@ -9,6 +9,8 @@ const notes = defineCollection({
     date: z.coerce.date(),
     summary: z.string(),
     tags: z.array(z.string().min(1)).default([]),
+    cover: z.string().min(1).optional(),
+    coverAlt: z.string().default(''),
   }),
 });
 

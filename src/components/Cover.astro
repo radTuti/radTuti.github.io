@@ -1,0 +1,14 @@
+---
+interface Props {
+  src: string;
+  alt?: string;
+  class: string;
+  loading?: 'lazy' | 'eager';
+}
+const { src, alt = '', class: className, loading } = Astro.props;
+---
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={`${src}#still`} />
+  <img class={className} src={src} alt={alt} loading={loading} />
+</picture>
