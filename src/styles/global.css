@@ -10,13 +10,6 @@
   --label-3: #2e6e73;
   --label-4: #3d5a80;
   --gold: #8c6512;
-  --band-1: #c8452e;
-  --band-2: #e08a6e;
-  --band-3: #e3b23c;
-  --band-4: #6fa055;
-  --band-5: #3e9aa0;
-  --band-6: #4f7fc0;
-  --band-7: #8064b0;
   --head: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Newsreader Variable', Newsreader, Georgia, serif;
   color-scheme: light dark;
@@ -28,12 +21,12 @@
     --fg: #f4f0e6;
     --muted: #a8a398;
     --line: #3a3b3c;
-    --hover: #e08a6e;
-    --label-1: #e08a6e;
-    --label-2: #6fa055;
-    --label-3: #3e9aa0;
+    --hover: var(--band-2);
+    --label-1: var(--band-2);
+    --label-2: var(--band-4);
+    --label-3: var(--band-5);
     --label-4: #7fa3d6;
-    --gold: #e3b23c;
+    --gold: var(--band-3);
   }
 }
 
@@ -153,14 +146,6 @@ p {
 .band span {
   flex: 1;
 }
-
-.band span:nth-child(1) { background: var(--band-1); }
-.band span:nth-child(2) { background: var(--band-2); }
-.band span:nth-child(3) { background: var(--band-3); }
-.band span:nth-child(4) { background: var(--band-4); }
-.band span:nth-child(5) { background: var(--band-5); }
-.band span:nth-child(6) { background: var(--band-6); }
-.band span:nth-child(7) { background: var(--band-7); }
 
 .nav {
   display: flex;
@@ -584,10 +569,10 @@ p {
   text-underline-offset: 6px;
 }
 
-.elsewhere li:nth-child(4n + 1) a { text-decoration-color: #c8452e; }
-.elsewhere li:nth-child(4n + 2) a { text-decoration-color: #e3b23c; }
-.elsewhere li:nth-child(4n + 3) a { text-decoration-color: #3e9aa0; }
-.elsewhere li:nth-child(4n + 4) a { text-decoration-color: #8064b0; }
+.elsewhere li:nth-child(4n + 1) a { text-decoration-color: var(--band-1); }
+.elsewhere li:nth-child(4n + 2) a { text-decoration-color: var(--band-3); }
+.elsewhere li:nth-child(4n + 3) a { text-decoration-color: var(--band-5); }
+.elsewhere li:nth-child(4n + 4) a { text-decoration-color: var(--band-7); }
 
 .note {
   position: relative;

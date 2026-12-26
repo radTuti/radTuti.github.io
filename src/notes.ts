@@ -1,10 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { bandColours } from './band';
 
 type Entry = CollectionEntry<'notes'>;
-
-const bandColours = 7;
 
 export interface Tag {
   name: string;
@@ -88,5 +87,5 @@ function toTag(noteId: string, name: string): Tag {
     .replace(/^-|-$/g, '');
   if (!slug) throw new Error(`notes: ${noteId}: tag "${name}" needs a letter or number`);
   const sum = [...slug].reduce((total, c) => total + c.codePointAt(0)!, 0);
-  return { name, slug, url: `/tags/${slug}/`, colour: `var(--band-${(sum % bandColours) + 1})` };
+  return { name, slug, url: `/tags/${slug}/`, colour: `var(--band-${(sum % bandColours.length) + 1})` };
 }

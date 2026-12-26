@@ -81,3 +81,7 @@ Edit [src/data/lately.json](../src/data/lately.json):
 ## Update "elsewhere"
 
 Edit [src/data/elsewhere.json](../src/data/elsewhere.json). Each link has a `label` and an `href`, shown in order. Underline colours repeat every four links. A `mailto:` link shows like the others but is left out of the profile links the page gives search engines. Each `href` must start with `http://`, `https://` or `mailto:`; the build fails and names the link if one is wrong or a label is missing.
+
+## Change the seven colours
+
+Edit the list in [src/band.ts](../src/band.ts), then run `npm run images`. Keep it at seven: the mark and the divider are drawn with one stroke per colour. Some text shades in [src/styles](../src/styles) are set by hand, so check those too. The cloud on the home page, [cloud.svg](../public/images/cloud.svg), is a drawing with its own copies.
