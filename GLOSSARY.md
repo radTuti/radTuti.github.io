@@ -20,6 +20,10 @@ _Avoid_: entry, row
 A piece of writing with a title, a date and a one-line summary.
 _Avoid_: post, article, blog post
 
+**Cover**:
+A picture on a note, shown faintly behind its row in a list and across the top of its page. It may move.
+_Avoid_: banner, thumbnail, hero
+
 **Tag**:
 A word or short phrase on a note that groups it with other notes. Each tag has a colour and a page listing its notes.
 _Avoid_: category, label

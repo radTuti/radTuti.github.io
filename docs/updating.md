@@ -28,12 +28,30 @@ title: first snow
 date: 2026-12-20
 summary: one line that shows under the title on the home page.
 tags: [coming back, outside]
+cover: /images/covers/fog.svg
 ---
 
 the note itself, in markdown.
 ```
 
-`title`, `date` and `summary` are required; the build fails if one is missing. `tags` is optional. Each tag shows beside the date with a coloured dot and links to a page of every note with that tag, at `/tags/<tag>/` (`coming back` is served at `/tags/coming-back/`). A tag keeps the same colour everywhere. Search engines skip a tag's page, and the sitemap leaves it out, until the tag has three notes. The build fails if a note lists a tag twice, or if two tags would share a page, such as `coming back` and `coming-back`. Notes show newest first on the home page, and in the RSS feed at `/feed.xml`.
+`title`, `date` and `summary` are required; the build fails if one is missing. `tags` is optional. Each tag shows beside the date with a coloured dot and links to a page of every note with that tag, at `/tags/<tag>/` (`coming back` is served at `/tags/coming-back/`). A tag keeps the same colour everywhere. Search engines skip a tag's page, and the sitemap leaves it out, until the tag has three notes. The build fails if a note lists a tag twice, or if two tags would share a page, such as `coming back` and `coming-back`.
+
+`cover` is optional too: the path of an image in [public/](../public/), shown faintly behind the right side of the note's row wherever notes are listed, and across the top of the note's own page. It never changes the row's size or moves the text. `coverAlt` describes the image; leave it out when the cover is only decoration. A cover can move. For readers who have reduced motion on, the page asks for the same file with `#still` on the end, so an animated SVG must stop its animation when `#still` is its target, as [fog.svg](../public/images/covers/fog.svg) does. The build fails if the cover is missing, or if a moving SVG has no `#still:target` rule. An animated GIF or WebP can't stop, so don't use one.
+
+In the note itself:
+
+- A divider (`---` with a blank line above it) shows as a small dashed line with a loop, in the seven colours.
+- A quote (`>`) shows as a large, indented italic line. A second paragraph in the quote shows small underneath.
+- A numbered list shows "one" to "ten" as labels, then numerals from 11. Lists inside a list keep normal numerals.
+- Quotes and numbered items share their inner styles: **bold** words are gold, and a `###` heading sits above smaller details. Indent the details of a numbered item on the next line:
+
+```md
+1. ### a heading
+   the details.
+1. an item without one.
+```
+
+Notes show newest first on the home page, and in the RSS feed at `/feed.xml`.
 
 ## Update "about"
 

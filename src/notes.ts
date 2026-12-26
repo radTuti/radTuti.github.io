@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 type Entry = CollectionEntry<'notes'>;
@@ -20,6 +22,7 @@ export interface Note {
   month: string;
   url: string;
   tags: Tag[];
+  cover?: { src: string; alt: string };
   entry: Entry;
 }
 
@@ -49,10 +52,11 @@ export function groupByTag(notes: Note[]): Tagged[] {
 }
 
 function toNote(entry: Entry): Note {
-  const { title, summary, date } = entry.data;
+  const { title, summary, date, cover, coverAlt } = entry.data;
   const tags = entry.data.tags.map((name) => toTag(entry.id, name));
   const repeat = tags.find((tag, i) => tags.findIndex((t) => t.slug === tag.slug) !== i);
   if (repeat) throw new Error(`notes: ${entry.id}: tag "${repeat.name}" is listed twice`);
+  if (cover) checkCover(entry.id, cover);
   return {
     id: entry.id,
     title,
@@ -62,8 +66,19 @@ function toNote(entry: Entry): Note {
     month: date.toLocaleDateString('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' }).toLowerCase(),
     url: `/notes/${entry.id}/`,
     tags,
+    cover: cover ? { src: cover, alt: coverAlt } : undefined,
     entry,
   };
+}
+
+function checkCover(noteId: string, src: string) {
+  const file = join(process.cwd(), 'public', src);
+  if (!existsSync(file)) throw new Error(`notes: ${noteId}: cover "${src}" is not in public/`);
+  if (!src.endsWith('.svg')) return;
+  const svg = readFileSync(file, 'utf8');
+  if (/@keyframes|<animate/.test(svg) && !svg.includes('#still:target')) {
+    throw new Error(`notes: ${noteId}: cover "${src}" moves, so it needs a #still:target rule that stops it`);
+  }
 }
 
 function toTag(noteId: string, name: string): Tag {

@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
 import { getNotes } from '../../notes';
 import { site } from '../../site';
 
@@ -26,6 +27,7 @@ const jsonLd = {
 
 <Base title={`${note.title} · ${site.name}`} description={note.summary} type="article" jsonLd={jsonLd}>
   <article class="note">
+    {note.cover && <Cover class="note-art" src={note.cover.src} />}
     <header class="note-head">
       <h1>{note.title}</h1>
       <time class="meta" datetime={note.isoDate}>{note.month}</time>
