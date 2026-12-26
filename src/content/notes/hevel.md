@@ -1,8 +1,8 @@
 ---
 title: living as vapour
-date: 2026-12-24
-tags: [reading, spirituality]
-summary: some lessons from reading Ecclesiastes and Job.
+date: 2026-12-26
+tags: [reading, spirituality, practices]
+summary: on rage, unanswered questions, and learning from Job and Ecclesiastes to hold life loosely.
 ---
 
 I have slowly been reading through the Bible using one of [BibleProject](https://bibleproject.com)'s [reading plans](https://www.bible.com/reading-plans/80936-bibleproject-one-story-that-leads-to-jesus).
