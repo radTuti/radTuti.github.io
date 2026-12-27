@@ -35,7 +35,7 @@
   stroke: var(--colour);
   stroke-width: 2.6;
   opacity: 0;
-  animation: ripple 12.6s linear calc(var(--i) * 0.9s) infinite;
+  animation: ripple 12.6s linear calc(var(--i) * 0.9s) 2;
 }
 
 @keyframes ripple {

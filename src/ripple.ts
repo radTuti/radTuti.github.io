@@ -34,6 +34,11 @@ export function stirRipple(root: HTMLElement) {
   let side = 1;
   let last = 0;
   let frame = 0;
+  let onScreen = false;
+  let peak = 0;
+  let greeting = true;
+  // Taken now because a finished CSS animation can't be looked up later.
+  const waves = root.getAnimations({ subtree: true });
 
   const measure = () => {
     const box = root.getBoundingClientRect();
@@ -135,6 +140,9 @@ export function stirRipple(root: HTMLElement) {
       e.y += (e.vy - 5) * dt;
     }
     const slow = Math.exp(-dt * 2.6);
+    peak = 0;
+    // The rings fade out behind the greeting, so smoke there can't be seen.
+    const seenFrom = root.clientWidth * 0.5;
     eachPoint((smoke, at, px, py, s) => {
       let vx = smoke[at + 2];
       let vy = smoke[at + 3];
@@ -151,6 +159,7 @@ export function stirRipple(root: HTMLElement) {
       }
       const stirred = Math.min(1, smoke[at + 4] + Math.hypot(vx, vy) * dt * 0.035);
       smoke[at + 4] = stirred * Math.exp(-dt * 0.7);
+      if (px > seenFrom) peak = Math.max(peak, smoke[at + 4]);
       const settle = Math.exp(-dt * (0.35 + 2.4 * (1 - stirred) ** 2));
       smoke[at] = (smoke[at] + vx * dt) * settle;
       smoke[at + 1] = (smoke[at + 1] + (vy - stirred * 7) * dt) * settle;
@@ -159,10 +168,26 @@ export function stirRipple(root: HTMLElement) {
     });
   };
 
+  const colourWaves = () => {
+    const playing = waves.some((wave) => wave.playState === 'running');
+    if (greeting && playing) return;
+    greeting = false;
+    if (peak > 0.02 && !playing) {
+      for (const wave of waves) {
+        wave.effect?.updateTiming({ iterations: Infinity });
+        wave.currentTime = 0;
+        wave.play();
+      }
+    } else if (peak <= 0.02 && playing) {
+      for (const wave of waves) wave.cancel();
+    }
+  };
+
   const draw = () => {
+    const strength = greeting ? 1 : Math.min(1, peak * 1.6);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const { glow, colour, fade, home, gap, smoke } of rings) {
-      const lit = Number(getComputedStyle(glow).opacity);
+      const lit = Number(getComputedStyle(glow).opacity) * strength;
       const calm = new Path2D();
       let joined = false;
       for (let i = 0; i < POINTS; i++) {
@@ -220,7 +245,15 @@ export function stirRipple(root: HTMLElement) {
   const tick = (now: number) => {
     move(Math.min((now - last) / 1000, 0.033));
     last = now;
+    colourWaves();
     draw();
+    const still = !greeting && !eddies.length && rings.every(({ smoke }) => smoke.every((v) => Math.abs(v) < 0.01));
+    frame = still ? 0 : requestAnimationFrame(tick);
+  };
+
+  const wake = () => {
+    if (frame || !onScreen) return;
+    last = performance.now();
     frame = requestAnimationFrame(tick);
   };
 
@@ -231,14 +264,24 @@ export function stirRipple(root: HTMLElement) {
 
   measure();
   root.classList.add('live');
-  root.parentElement.addEventListener('pointermove', (event) => drag(...place(event), event.timeStamp));
-  root.parentElement.addEventListener('pointerdown', (event) => grab(...place(event)));
-  new ResizeObserver(measure).observe(root);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', measure);
+  root.parentElement.addEventListener('pointermove', (event) => {
+    drag(...place(event), event.timeStamp);
+    wake();
+  });
+  root.parentElement.addEventListener('pointerdown', (event) => {
+    grab(...place(event));
+    wake();
+  });
+  const redraw = () => {
+    measure();
+    wake();
+  };
+  new ResizeObserver(redraw).observe(root);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
   new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
     cancelAnimationFrame(frame);
-    if (!entry.isIntersecting) return;
-    last = performance.now();
-    frame = requestAnimationFrame(tick);
+    frame = 0;
+    wake();
   }).observe(root);
 }
