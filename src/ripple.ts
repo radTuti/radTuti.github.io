@@ -1,10 +1,12 @@
 const POINTS = 260;
 const STRANDS = 5;
 const REACH = 62;
+const MAX_EDDIES = 22;
 
 interface Ring {
   glow: SVGEllipseElement;
   colour: string;
+  width: number;
   fade: number;
   home: Float32Array;
   gap: number;
@@ -27,22 +29,30 @@ export function stirRipple(root: HTMLElement) {
   if (!canvas || !ctx || !root.parentElement) return;
 
   let rings: Ring[] = [];
-  let line = '';
+  let line = { colour: '', width: 0 };
   let eddies: Eddy[] = [];
   let pointer: { x: number; y: number; t: number } | undefined;
   let travelled = 0;
   let side = 1;
   let last = 0;
   let frame = 0;
+  let scale = 1;
+  let seenFrom = 0;
   let onScreen = false;
   let peak = 0;
   let greeting = true;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // Taken now because a finished CSS animation can't be looked up later.
   const waves = root.getAnimations({ subtree: true });
 
+  const stroke = (ellipse: SVGEllipseElement) => {
+    const style = getComputedStyle(ellipse);
+    return { colour: style.stroke, width: parseFloat(style.strokeWidth) * ellipse.getScreenCTM()!.a };
+  };
+
   const measure = () => {
     const box = root.getBoundingClientRect();
-    const scale = Math.min(devicePixelRatio, 2);
+    scale = Math.min(devicePixelRatio, 2);
     canvas.width = box.width * scale;
     canvas.height = box.height * scale;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -57,14 +67,16 @@ export function stirRipple(root: HTMLElement) {
       }
       return {
         glow,
-        colour: getComputedStyle(glow).stroke,
+        ...stroke(glow),
         fade: Number(glow.parentElement?.getAttribute('opacity')),
         home,
         gap: (length * matrix.a) / POINTS,
         smoke: new Float32Array(POINTS * STRANDS * 5),
       };
     });
-    line = getComputedStyle(root.querySelector('ellipse')!).stroke;
+    line = stroke(root.querySelector('ellipse')!);
+    // Smoke this close to where the rings fade out can't be seen.
+    seenFrom = box.width * (parseFloat(getComputedStyle(root).getPropertyValue('--clear-to')) / 100 + 0.08);
   };
 
   const eachPoint = (visit: (smoke: Float32Array, at: number, x: number, y: number, strand: number) => void) => {
@@ -113,7 +125,6 @@ export function stirRipple(root: HTMLElement) {
         spin: side * (70 + speed * 0.14),
         age: 0,
       });
-      if (eddies.length > 22) eddies.shift();
     }
   };
 
@@ -133,7 +144,7 @@ export function stirRipple(root: HTMLElement) {
   };
 
   const move = (dt: number) => {
-    eddies = eddies.filter((e) => e.age < 2.6);
+    eddies = eddies.filter((e) => e.age < 2.6).slice(-MAX_EDDIES);
     for (const e of eddies) {
       e.age += dt;
       e.x += e.vx * dt;
@@ -141,8 +152,6 @@ export function stirRipple(root: HTMLElement) {
     }
     const slow = Math.exp(-dt * 2.6);
     peak = 0;
-    // The rings fade out behind the greeting, so smoke there can't be seen.
-    const seenFrom = root.clientWidth * 0.5;
     eachPoint((smoke, at, px, py, s) => {
       let vx = smoke[at + 2];
       let vy = smoke[at + 3];
@@ -186,7 +195,7 @@ export function stirRipple(root: HTMLElement) {
   const draw = () => {
     const strength = greeting ? 1 : Math.min(1, peak * 1.6);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const { glow, colour, fade, home, gap, smoke } of rings) {
+    for (const { glow, colour, width, fade, home, gap, smoke } of rings) {
       const lit = Number(getComputedStyle(glow).opacity) * strength;
       const calm = new Path2D();
       let joined = false;
@@ -216,13 +225,13 @@ export function stirRipple(root: HTMLElement) {
           ctx.lineTo(x1, y1);
           if (s === 0) {
             ctx.globalAlpha = fade * (1 - stir) * thin;
-            ctx.strokeStyle = line;
-            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = line.colour;
+            ctx.lineWidth = line.width;
             ctx.stroke();
           }
           ctx.strokeStyle = colour;
           ctx.globalAlpha = fade * thin * ((s === 0 ? lit * (1 - stir) : 0) + stir * 0.34);
-          ctx.lineWidth = 1.3 + (1 - stir) * (s === 0 ? 1.3 : 0);
+          ctx.lineWidth = (width / 2) * (1 + (s === 0 ? 1 - stir : 0));
           ctx.stroke();
           if (s % 2 === 0) {
             ctx.globalAlpha = fade * thin * stir * 0.07;
@@ -232,18 +241,20 @@ export function stirRipple(root: HTMLElement) {
         }
       }
       ctx.globalAlpha = fade;
-      ctx.strokeStyle = line;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = line.colour;
+      ctx.lineWidth = line.width;
       ctx.stroke(calm);
       ctx.globalAlpha = fade * lit;
       ctx.strokeStyle = colour;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = width;
       ctx.stroke(calm);
     }
   };
 
   const tick = (now: number) => {
-    move(Math.min((now - last) / 1000, 0.033));
+    if (scale !== Math.min(devicePixelRatio, 2)) measure();
+    // A frame's timestamp can be earlier than the event that woke the loop.
+    move(Math.max(0, Math.min((now - last) / 1000, 0.033)));
     last = now;
     colourWaves();
     draw();
@@ -252,32 +263,38 @@ export function stirRipple(root: HTMLElement) {
   };
 
   const wake = () => {
-    if (frame || !onScreen) return;
+    if (frame || !onScreen || reduced.matches) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   };
 
-  const place = (event: PointerEvent) => {
+  const touch = (stir: typeof drag) => (event: PointerEvent) => {
     const box = root.getBoundingClientRect();
-    return [event.clientX - box.left, event.clientY - box.top] as const;
+    const y = event.clientY - box.top;
+    if (!onScreen || y > box.height + REACH) {
+      pointer = undefined;
+      return;
+    }
+    stir(event.clientX - box.left, y, event.timeStamp);
+    wake();
   };
 
   measure();
   root.classList.add('live');
-  root.parentElement.addEventListener('pointermove', (event) => {
-    drag(...place(event), event.timeStamp);
-    wake();
-  });
-  root.parentElement.addEventListener('pointerdown', (event) => {
-    grab(...place(event));
-    wake();
-  });
+  root.parentElement.addEventListener('pointermove', touch(drag));
+  root.parentElement.addEventListener('pointerdown', touch(grab));
   const redraw = () => {
     measure();
     wake();
   };
   new ResizeObserver(redraw).observe(root);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+  reduced.addEventListener('change', () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    root.classList.toggle('live', !reduced.matches);
+    redraw();
+  });
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     cancelAnimationFrame(frame);
