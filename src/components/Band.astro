@@ -1,3 +1,7 @@
+---
+import { bandColours } from '../band';
+---
+
 <div class="band" aria-hidden="true">
-  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  {bandColours.map((colour) => <span style={{ background: colour }} />)}
 </div>

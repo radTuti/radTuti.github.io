@@ -3,12 +3,13 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
+import { bandColours } from '../src/band.ts';
 import { markSvg } from '../src/mark.ts';
 import { site } from '../src/site.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const fonts = join(root, 'node_modules/@fontsource-variable');
-const band = ['#C8452E', '#E08A6E', '#E3B23C', '#6FA055', '#3E9AA0', '#4F7FC0', '#8064B0']
+const band = bandColours
   .map((colour) => `<i style="flex:1;background:${colour}"></i>`)
   .join('');
 
