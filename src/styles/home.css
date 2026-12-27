@@ -1,32 +1,69 @@
-.hero-cloud {
+.ripple {
   position: absolute;
-  top: 10px;
-  right: -290px;
-  z-index: 0;
-  width: 840px;
-  max-width: none;
+  inset: 0 0 auto;
+  height: 600px;
   pointer-events: none;
-  animation: cloud-float 20s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 42%, #000 78%);
 }
 
-@keyframes cloud-float {
-  to {
-    transform: translate(-14px, -18px);
+.ripple svg {
+  position: absolute;
+  top: -40px;
+  left: 82%;
+  width: 1320px;
+  transform: translateX(-50%);
+}
+
+.ripple canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hidden, not removed: the canvas reads its shapes and colours from the drawing. */
+.ripple.live svg {
+  visibility: hidden;
+}
+
+.ripple ellipse {
+  stroke: var(--line);
+  stroke-width: 1.6;
+}
+
+.ripple .glow {
+  stroke: var(--colour);
+  stroke-width: 2.6;
+  opacity: 0;
+  animation: ripple 12.6s linear calc(var(--i) * 0.9s) infinite;
+}
+
+@keyframes ripple {
+  12% {
+    opacity: 0.55;
+  }
+  40% {
+    opacity: 0;
   }
 }
 
 @media (max-width: 640px) {
-  .hero-cloud {
-    top: 40px;
-    right: -260px;
-    width: 520px;
-    opacity: 0.6;
+  .ripple {
+    -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 95%);
+    mask-image: linear-gradient(90deg, transparent 15%, #000 95%);
+  }
+
+  .ripple svg {
+    top: 20px;
+    left: 90%;
+    width: 924px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-cloud {
+  .ripple .glow {
     animation: none;
+    opacity: 0.22;
   }
 }
 

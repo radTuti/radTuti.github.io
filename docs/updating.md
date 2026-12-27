@@ -84,4 +84,4 @@ Edit [src/data/elsewhere.json](../src/data/elsewhere.json). Each link has a `lab
 
 ## Change the seven colours
 
-Edit the list in [src/band.ts](../src/band.ts), then run `npm run images`. Keep it at seven: the mark and the divider are drawn with one stroke per colour. Some text shades in [src/styles](../src/styles) are set by hand, so check those too. The cloud on the home page, [cloud.svg](../public/images/cloud.svg), is a drawing with its own copies.
+Edit the list in [src/band.ts](../src/band.ts), then run `npm run images`. Keep it at seven: the mark and the divider are drawn with one stroke per colour. Some text shades in [src/styles](../src/styles) are set by hand, so check those too.
