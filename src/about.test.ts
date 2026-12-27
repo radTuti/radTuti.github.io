@@ -17,7 +17,7 @@ describe('resolveAbout', () => {
 
   test('names the field of a card with empty text', () => {
     expect(() => resolveAbout({ ...valid, cards: [{ label: 'outside', text: '' }] })).toThrow(
-      /^about\.json: cards\.0\.text: /,
+      /^about\.json: item "outside" text: /,
     );
   });
 

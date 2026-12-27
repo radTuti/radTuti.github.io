@@ -1,8 +1,9 @@
 import { z } from 'astro/zod';
+import { checkData } from './page-data.ts';
 
 const linkSchema = z.object({
   text: z.string().min(1),
-  href: z.string().regex(/^https?:\/\/\S+$/, 'must start with http:// or https://'),
+  href: z.string().regex(/^https?:\/\/\S+$/, 'must start with http:// or https:// and have no spaces'),
 });
 
 const latelySchema = z.object({
@@ -25,14 +26,10 @@ export interface Lately {
 }
 
 export function resolveLately(raw: unknown): Lately {
-  const parsed = latelySchema.safeParse(raw);
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    throw new Error(`lately.json: ${where(raw, issue.path)}: ${issue.message}`);
-  }
+  const { updated, items } = checkData('lately.json', latelySchema, raw);
   return {
-    updated: parsed.data.updated,
-    items: parsed.data.items.map(({ label, text, links }) => ({ label, segments: linkSegments(label, text, links) })),
+    updated,
+    items: items.map(({ label, text, links }) => ({ label, segments: linkSegments(label, text, links) })),
   };
 }
 
@@ -48,12 +45,4 @@ function linkSegments(label: string, text: string, links: Link[]): Segment[] {
     segments.splice(i, 1, s.slice(0, start), { text: s.slice(start, end), href: link.href }, s.slice(end));
   }
   return segments.filter((s) => s !== '');
-}
-
-function where(raw: unknown, path: PropertyKey[]) {
-  const [key, index, ...rest] = path;
-  const items = (raw as { items?: { label?: unknown }[] } | null)?.items;
-  const label = key === 'items' && typeof index === 'number' ? items?.[index]?.label : undefined;
-  if (typeof label !== 'string') return path.join('.');
-  return rest.length ? `item "${label}" ${rest.join('.')}` : `item "${label}"`;
 }
