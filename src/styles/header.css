@@ -1,0 +1,120 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 24px 0;
+  font-family: var(--head);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+.tv {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.tv circle {
+  fill: var(--fg);
+}
+
+.tv :not(.h) {
+  pointer-events: none;
+}
+
+.tv .s {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tv-draw 0.5s ease-out forwards;
+  transition: opacity 1.6s ease 0.3s;
+}
+
+.tv .p {
+  stroke-width: 9;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 1.6s ease,
+    transform 1.6s ease;
+}
+
+.tv .h {
+  stroke: transparent;
+  /* Wider areas overlap, so the wrong dash would react. */
+  stroke-width: 10;
+  pointer-events: stroke;
+}
+
+@keyframes tv-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (hover: hover) {
+  .tv .d:has(.h:hover) .s {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .tv .d:has(.h:hover) .p {
+    opacity: 0.5;
+    transform: translateY(-4px) scale(1.35);
+    transition:
+      opacity 0.3s ease,
+      transform 1.2s ease-out;
+  }
+
+  .tv .d:has(.h:hover) + .d .s,
+  .tv .d:has(+ .d .h:hover) .s {
+    opacity: 0.25;
+    transition: opacity 0.35s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv .s {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .tv .p {
+    transform: none !important;
+  }
+}
+
+.brand-word {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
