@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import NoteItem from '../components/NoteItem.astro';
-import Ripple from '../components/Ripple.astro';
+import Rain from '../components/Rain.astro';
 import aboutData from '../data/about.json';
 import latelyData from '../data/lately.json';
 import elsewhereData from '../data/elsewhere.json';
@@ -33,7 +33,7 @@ const jsonLd = {
 ---
 
 <Base title={site.title} jsonLd={jsonLd}>
-  <Ripple slot="backdrop" />
+  <Rain slot="backdrop" />
 
   <section class="hero">
     <h1>{site.heading}</h1>

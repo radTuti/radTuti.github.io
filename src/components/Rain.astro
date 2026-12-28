@@ -1,0 +1,28 @@
+---
+// The still drawing, for reduced motion and for browsers without scripts.
+const drops = [
+  { cx: 800, cy: 210, rx: 130, band: 1 },
+  { cx: 960, cy: 285, rx: 110, band: 5 },
+  { cx: 1050, cy: 160, rx: 80, band: 3 },
+];
+---
+
+<div class="rain" aria-hidden="true">
+  <svg viewBox="0 0 1200 600" fill="none">
+    {
+      drops.flatMap(({ cx, cy, rx, band }) =>
+        [1, 0.55].map((size) => (
+          <ellipse cx={cx} cy={cy} rx={rx * size} ry={rx * size * 0.42} stroke={`var(--band-${band})`} />
+        )),
+      )
+    }
+  </svg>
+  <canvas></canvas>
+</div>
+
+<script>
+  import { startRain } from '../rain';
+
+  const rain = document.querySelector<HTMLElement>('.rain');
+  if (rain) startRain(rain);
+</script>
